@@ -26,7 +26,7 @@ DDS artwork was converted to PNG using DirectXTex texconv. The selection geometr
 
 The model, skeleton, and textures originated in `BASE.CPK / INIT/MENU_C0001_001_A.GMD`; skeletal clips originated in `BASE.CPK / INIT/MENU_C0001_001_A.GAP`.
 
-The runtime plays 297 frames across seven transitions, sampled for 120 Hz playback. Actual visible frame rate depends on the display and browser. The frame manifest identifies each sequence, timing, image rectangle, and original landing illustration. Frames are decoded before playback.
+The manifest contains 277 frames across seven transitions. The runtime decodes up to 60 samples per second, preserving the original sample timestamps. Skills uses a newly rendered 60 Hz sequence without the independent hand-camera or screen-joint overrides; other source sequences retain their 120 Hz files. Actual visible frame rate depends on the display and browser. The frame manifest identifies each sequence, timing, image rectangle, and original landing illustration. Frames are decoded before playback.
 
 Profile uses Steam clip 45, retimed into a 0.5-second entrance, with the source head and neck transforms intact. A fitted whole-model camera follows the intended movement. An ink reveal introduces the Stats drawing, and the whole head/neck/collar/shoulder region switches together. The final frame matches the original illustration. The menu route remains ID 20.
 

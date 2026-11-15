@@ -1,0 +1,245 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1032
+  },
+  "environment": "Windows headless Chromium; not a device FPS guarantee",
+  "before": [
+    {
+      "section": 3,
+      "totalMs": 645.6999999955297,
+      "startDelayMs": 284.6000000014901,
+      "draws": 15,
+      "medianGap": 25.80000000447035,
+      "maxDrawMs": 3.1999999955296516
+    },
+    {
+      "section": 0,
+      "totalMs": 958.5,
+      "startDelayMs": 439.70000000298023,
+      "draws": 21,
+      "medianGap": 26.600000001490116,
+      "maxDrawMs": 3.5
+    },
+    {
+      "section": 4,
+      "totalMs": 370.8999999985099,
+      "startDelayMs": 129.39999999850988,
+      "draws": 12,
+      "medianGap": 20.600000001490116,
+      "maxDrawMs": 0.19999999552965164
+    },
+    {
+      "section": 5,
+      "totalMs": 501,
+      "startDelayMs": 178.39999999850988,
+      "draws": 14,
+      "medianGap": 25.19999999552965,
+      "maxDrawMs": 0.10000000149011612
+    },
+    {
+      "section": 3,
+      "totalMs": 613.1000000014901,
+      "startDelayMs": 268.6000000014901,
+      "draws": 16,
+      "medianGap": 24,
+      "maxDrawMs": 2.5
+    },
+    {
+      "section": 0,
+      "totalMs": 919.6999999955297,
+      "startDelayMs": 401.5,
+      "draws": 21,
+      "medianGap": 26.19999999552965,
+      "maxDrawMs": 4.299999997019768
+    },
+    {
+      "section": 4,
+      "totalMs": 386.70000000298023,
+      "startDelayMs": 142.5,
+      "draws": 12,
+      "medianGap": 21.5,
+      "maxDrawMs": 0.20000000298023224
+    },
+    {
+      "section": 5,
+      "totalMs": 480.29999999701977,
+      "startDelayMs": 156.39999999850988,
+      "draws": 15,
+      "medianGap": 23.399999998509884,
+      "maxDrawMs": 0.10000000149011612
+    }
+  ],
+  "after": [
+    {
+      "section": 3,
+      "loads": [
+        85.20000000298023,
+        0.29999999701976776
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 85.85543823242188,
+      "cacheKeys": [
+        0,
+        10
+      ],
+      "totalMs": 456.3999999985099,
+      "startDelayMs": 105.29999999701977,
+      "draws": 13,
+      "medianGap": 28.799999997019768,
+      "maxDrawMs": 0.10000000149011612
+    },
+    {
+      "section": 0,
+      "loads": [
+        134.70000000298023,
+        0.09999999403953552
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 184.07587432861328,
+      "cacheKeys": [
+        0,
+        10,
+        20
+      ],
+      "totalMs": 672.1000000014901,
+      "startDelayMs": 153.80000000447035,
+      "draws": 18,
+      "medianGap": 28.900000005960464,
+      "maxDrawMs": 0.20000000298023224
+    },
+    {
+      "section": 4,
+      "loads": [
+        62.5,
+        0.20000000298023224
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 221.54911422729492,
+      "cacheKeys": [
+        0,
+        10,
+        20,
+        41
+      ],
+      "totalMs": 316.80000000447035,
+      "startDelayMs": 76.60000000149012,
+      "draws": 12,
+      "medianGap": 20.100000001490116,
+      "maxDrawMs": 0.5
+    },
+    {
+      "section": 5,
+      "loads": [
+        79,
+        0.19999999552965164
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 264.2849464416504,
+      "cacheKeys": [
+        0,
+        10,
+        20,
+        41,
+        35
+      ],
+      "totalMs": 417.79999999701977,
+      "startDelayMs": 93.29999999701977,
+      "draws": 16,
+      "medianGap": 21.100000001490116,
+      "maxDrawMs": 0.3999999985098839
+    },
+    {
+      "section": 3,
+      "loads": [
+        0,
+        0.19999999552965164
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 264.2849464416504,
+      "cacheKeys": [
+        0,
+        20,
+        41,
+        35,
+        10
+      ],
+      "totalMs": 369.8999999985099,
+      "startDelayMs": 22,
+      "draws": 14,
+      "medianGap": 25,
+      "maxDrawMs": 0.10000000149011612
+    },
+    {
+      "section": 0,
+      "loads": [
+        0,
+        0.19999999552965164
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 264.2849464416504,
+      "cacheKeys": [
+        0,
+        41,
+        35,
+        10,
+        20
+      ],
+      "totalMs": 556.1000000014901,
+      "startDelayMs": 31.299999997019768,
+      "draws": 21,
+      "medianGap": 26.299999997019768,
+      "maxDrawMs": 0.10000000149011612
+    },
+    {
+      "section": 4,
+      "loads": [
+        0,
+        0.09999999403953552
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 264.2849464416504,
+      "cacheKeys": [
+        0,
+        35,
+        10,
+        20,
+        41
+      ],
+      "totalMs": 272.1000000014901,
+      "startDelayMs": 26,
+      "draws": 12,
+      "medianGap": 20.799999997019768,
+      "maxDrawMs": 0.19999999552965164
+    },
+    {
+      "section": 5,
+      "loads": [
+        0,
+        0
+      ],
+      "cacheBudget": 402653184,
+      "cacheMB": 264.2849464416504,
+      "cacheKeys": [
+        0,
+        10,
+        20,
+        41,
+        35
+      ],
+      "totalMs": 343.80000000447035,
+      "startDelayMs": 19,
+      "draws": 16,
+      "medianGap": 21.600000001490116,
+      "maxDrawMs": 0.10000000149011612
+    }
+  ],
+  "notes": [
+    "Decode at most 60 samples per second while retaining source sample times",
+    "Byte-budgeted LRU cache; release evicted ImageBitmaps",
+    "Skills no longer uses independent hand-camera or screen-joint overrides",
+    "Resume and Contact panels extend to the stage boundary at reference angles",
+    "Measured start delays improved; sustained large-viewport draw cadence remains below 60 Hz in this software-rendered test"
+  ],
+  "errors": []
+}

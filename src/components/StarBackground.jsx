@@ -26,10 +26,31 @@ const regions = {
   0: [[.20,0],[1,0],[1,.55],[.70,.55],[.48,.28],[.20,.10]],
   1: [[0,0],[.72,0],[.64,.20],[.38,.70],[0,.70]],
   2: [[.58,0],[1,0],[1,.68],[.79,.68],[.38,.34]],
-  3: [[0,0],[.66,0],[.57,.28],[.32,.70],[0,.70]],
-  4: [[.58,0],[1,0],[1,1],[.38,1]],
-  5: [[0,0],[.83,0],[1,.70],[.12,.70]],
 };
+
+// Straight panel edges measured against the reference's Skills, System and
+// Request compositions. Anchors follow the artwork; the panel fills the stage,
+// even when the character PNG starts partway down the screen (Résumé).
+const panels = {
+  3: { anchor:[.75,0], angle:-32, side:'left' },
+  4: { anchor:[.665,0], angle:-20, side:'right' },
+  5: { anchor:[.4145,.0029], angle:23, side:'left' },
+};
+function panelPolygon(panel, left, top, width, height, stage) {
+  const anchorX=left+panel.anchor[0]*width, anchorY=top+panel.anchor[1]*height;
+  const slope=Math.tan(panel.angle*Math.PI/180);
+  const distance=([x,y])=>(x-anchorX-(y-anchorY)*slope)*(panel.side==='right'?1:-1);
+  const corners=[[0,0],[stage.clientWidth,0],[stage.clientWidth,stage.clientHeight],[0,stage.clientHeight]];
+  const polygon=[];
+  for(let i=0;i<corners.length;i++){
+    const a=corners[i], b=corners[(i+1)%corners.length], da=distance(a), db=distance(b);
+    if(da>=0)polygon.push(a);
+    if((da>=0)!==(db>=0)){
+      const t=da/(da-db);polygon.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
+    }
+  }
+  return polygon;
+}
 
 export const StarBackground = memo(function StarBackground() {
   const host = useRef(null);
@@ -47,7 +68,10 @@ export const StarBackground = memo(function StarBackground() {
       const width = art.naturalWidth*scale, height = art.naturalHeight*scale;
       const left = parseFloat(css.left), top = parseFloat(css.top);
       const scene = document.body.dataset.section ?? 'main';
-      const polygon = (regions[scene] || regions.main).map(([x,y]) => [left+x*width,top+y*height]);
+      const polygon = panels[scene]
+        ? panelPolygon(panels[scene],left,top,width,height,stage)
+        : (regions[scene] || regions.main).map(([x,y]) => [left+x*width,top+y*height]);
+      if(!polygon.length){element.style.width='0px';element.style.height='0px';element.dataset.scene=scene;return;}
       // Crop the layer to its visible footprint before allocating the moving tile.
       const x = Math.max(0,Math.min(...polygon.map(p=>p[0])));
       const y = Math.max(0,Math.min(...polygon.map(p=>p[1])));

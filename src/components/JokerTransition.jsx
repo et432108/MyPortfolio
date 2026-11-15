@@ -9,6 +9,7 @@ export const JokerTransition = memo(forwardRef(function JokerTransition({ initia
     ref.current = motion;
     return () => {
       motion.clear();
+      motion.flight.destroy();
       ref.current = null;
       document.body.classList.remove('section-open', 'native-transition', 'motion-paused');
       delete document.body.dataset.section;

@@ -51,10 +51,12 @@ Up/Down selects a section; Enter opens it; Escape goes back; Home/End selects th
 
 ## Animation and verification
 
-The seven transitions use 297 pre-rendered frames prepared from the installed Steam model, animation clips, and artwork. Python and C++ were used for offline asset preparation; running or rebuilding this interface does not require them. Profile uses clip 45 with the original head and neck transforms, followed by the original Stats illustration. Framing, interpolation, retiming, and the transition into the illustration are custom web adaptations.
+The seven transitions use 277 pre-rendered frames prepared from the installed Steam model, animation clips, and artwork. Python and C++ were used for offline asset preparation; running or rebuilding this interface does not require them. Profile uses clip 45 with the original head and neck transforms, followed by the original Stats illustration. Framing, interpolation, retiming, and the transition into the illustration are custom web adaptations.
 
 Desktop and mobile browser checks passed for all six section animations, keyboard navigation, filtering, project details, Quick View, settings persistence, deep links, and cancellation during delayed frame loading. The same Canvas and player remain mounted across interface updates. See `provenance/REACT-MIGRATION.json`.
 
 The SVG background was compared against the previous filtered PNG in headless Chromium. At 1280×720, Profile playback settled around 16.7 ms between draws; at 2560×1392, the median improved from roughly 93 ms to 53 ms. The larger view still falls short of smooth 60 Hz playback in that environment. These are controlled browser measurements, not guarantees for every device. All six background layouts and the motion toggle were checked on desktop and mobile. Results: `provenance/SVG-STARS.json`.
 
 The résumé download is a text portfolio summary; the Contact section provides an email link to request the latest résumé. Game asset attribution and conversion details are in [ASSETS.md](ASSETS.md).
+
+The player prepares up to 60 samples per second, retains decoded clips within a 384 MiB bitmap budget (96 MiB on devices reporting 2 GiB RAM or less), and closes evicted bitmaps. It cancels obsolete hover preloads and resizes the landing bitmap once during preparation. Skills was re-rendered without its independent hand-camera and screen-joint overrides; the original Steam landing illustration is unchanged. Versioned frame folders receive immutable cache headers on Vercel. See provenance/ANIMATION-LOADING.json for measured startup improvements and remaining frame-rate limits.

@@ -5,49 +5,93 @@ export class NativeFlightPlayer {
   this.canvas = $('#flight-canvas');
   this.ctx = this.canvas.getContext('2d', {alpha:true});
   this.cache = new Map(); this.generation = 0; this.current = null;
+  this.cacheBudget = (navigator.deviceMemory && navigator.deviceMemory<=2 ? 96 : 384)*1024*1024;
   this.manifest = fetch('assets/native/flights/manifest.json').then(r => {
    if (!r.ok) throw Error('Animation manifest unavailable');
    return r.json();
   });
   this.load(0).catch(() => {});
  }
- async load(id) {
+ async load(id, {prefetch=false}={}) {
   if (this.cache.has(id)) {
-   const value = this.cache.get(id);
-   this.cache.delete(id); this.cache.set(id,value); return value;
+   const entry = this.cache.get(id);
+   if(!prefetch)entry.prefetch=false;
+   this.cache.delete(id); this.cache.set(id,entry); return entry.promise;
   }
+  const entry={controller:new AbortController(),prefetch,bytes:0,value:null};
+  this.cache.set(id,entry);
   const job = (async () => {
    const manifest = await this.manifest;
    if (manifest.renderMode !== 'native-flight-matched' || manifest.faceReview?.status !== 'reviewed' || manifest.faceReview?.textureFlipY !== false)
     throw Error('Unverified animation frames are disabled');
-   const clip = manifest.clips.find(c => c.id === id);
-   if (!clip || clip.terminal !== 'original-illustration' || clip.handoff !== 'pose-cut') throw Error('Missing matching illustration');
+   const source = manifest.clips.find(c => c.id === id);
+   if (!source || source.terminal !== 'original-illustration' || source.handoff !== 'pose-cut') throw Error('Missing matching illustration');
+   // Decode a 60 fps presentation, rather than loading 120 fps worth of large
+   // bitmaps that a normal display cannot show. Retain original sample times.
+   const count=Math.min(source.frames.length,Math.ceil((source.motionDuration??source.nativeDuration)*60)+1);
+   const indices=Array.from({length:count},(_,i)=>Math.round(i*(source.frames.length-1)/(count-1)));
+   const clip={...source,frames:indices.map(i=>source.frames[i]),frameRects:indices.map(i=>source.frameRects[i]),
+    frameTimes:indices.map(i=>i/(source.frames.length-1)*(source.motionDuration??source.nativeDuration)*1000)};
    const images = new Array(clip.frames.length); let next = 0;
+   const decode=async(url,options)=>{
+    entry.controller.signal.throwIfAborted();
+    const response=await fetch(url,{signal:entry.controller.signal});
+    if(!response.ok)throw Error(`Animation asset unavailable: ${response.status}`);
+    const bitmap=await createImageBitmap(await response.blob(),options);
+    if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
+    return bitmap;
+   };
    const worker = async () => {
     while (next < images.length) {
-     const index = next++, image = new Image();
-     await new Promise((resolve,reject) => { image.onload=resolve; image.onerror=reject; image.src=clip.frames[index]; });
-     images[index] = await createImageBitmap(image);
+     const index = next++;
+     images[index] = await decode(clip.frames[index]);
     }
    };
    const prepareLanding=async()=>{
-    const original=new Image();original.src=clip.artLayout.src;await original.decode();
-    images.terminal=original;
+    // Resize the landing once, while loading. Avoid resampling a 3K/4K PNG
+    // synchronously at the start and end of every short flight.
+    images.terminal=await decode(clip.artLayout.src,{resizeWidth:Math.round(clip.artLayout.width),resizeHeight:Math.round(clip.artLayout.height),resizeQuality:'high'});
    };
-   await Promise.all([...Array.from({length:4},worker),prepareLanding()]); return {clip,images};
+   const jobs=[...Array.from({length:3},worker),prepareLanding()];
+   try{await Promise.all(jobs);}
+   catch(error){
+    entry.controller.abort();await Promise.allSettled(jobs);
+    for(const image of images)image?.close();images.terminal?.close();throw error;
+   }
+   entry.bytes=[...images,images.terminal].reduce((sum,image)=>sum+image.width*image.height*4,0);
+   entry.value={clip,images};this.trim(id);return entry.value;
   })();
-  this.cache.set(id,job);
-  for (const key of this.cache.keys()) {
-   if (this.cache.size <= 2) break;
-   if (key !== 0 && key !== id) this.cache.delete(key);
-  }
+  entry.promise=job;
   try { return await job; }
-  catch (error) { if (this.cache.get(id) === job) this.cache.delete(id); throw error; }
+  catch (error) { if (this.cache.get(id) === entry) this.cache.delete(id); throw error; }
+ }
+ prefetch(id){
+  for(const [key,entry]of this.cache){
+   if(key!==id&&entry.prefetch&&!entry.value&&key!==this.activeId){entry.controller.abort();this.cache.delete(key);}
+  }
+  this.load(id,{prefetch:true}).catch(()=>{});
+ }
+ trim(keep){
+  let bytes=[...this.cache.values()].reduce((sum,e)=>sum+e.bytes,0);
+  for(const [key,entry]of this.cache){
+   if(bytes<=this.cacheBudget)break;
+   if(key===0||key===keep||key===this.activeId||!entry.value)continue;
+   for(const image of entry.value.images)image.close();entry.value.images.terminal.close();
+   bytes-=entry.bytes;this.cache.delete(key);
+  }
+ }
+ destroy(){
+  this.cancel();
+  for(const entry of this.cache.values()){
+   entry.controller.abort();
+   if(entry.value){for(const image of entry.value.images)image.close();entry.value.images.terminal.close();}
+  }
+  this.cache.clear();
  }
  cancel() {
   this.generation++;
   if (this.raf) cancelAnimationFrame(this.raf);
-  this.pending?.(false); this.pending = null; this.current = null;
+  this.pending?.(false); this.pending = null; this.current = null; this.activeId=null;
   this.ctx.setTransform(1,0,0,1,0,0);
   this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   document.body.classList.remove('native-flight','flight-settling');
@@ -68,7 +112,8 @@ export class NativeFlightPlayer {
  }
  draw(clip,images,art,elapsed,base=this.layout(clip,art)) {
   const nativeDuration = clip.nativeDuration*1000;
-  const index = Math.min(images.length-1,Math.max(0,Math.floor(elapsed/((clip.motionDuration ?? clip.nativeDuration)*1000)*(images.length-1))));
+  let index=0;
+  while(index+1<images.length&&elapsed>=(clip.frameTimes[index]+clip.frameTimes[index+1])/2)index++;
   const ctx=this.ctx;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -83,7 +128,7 @@ export class NativeFlightPlayer {
  }
 
  async play(id) {
-  this.cancel(); const generation = this.generation, art = $('#camp-art');
+  this.cancel(); this.activeId=id;const generation = this.generation, art = $('#camp-art');
   const status = setTimeout(() => {
    if (generation === this.generation) $('#load-status').textContent = 'Loading animation…';
   },160);
@@ -100,14 +145,6 @@ export class NativeFlightPlayer {
   $('#load-status').textContent = '';
   const {clip,images} = loaded; let start = null;
   let viewportWidth=innerWidth,viewportHeight=innerHeight,base=this.layout(clip,art);
-  // Prepare the browser's scaled PNG cache before starting the motion clock.
-  // Keep the HTML image source so its filtering matches the resting DOM image.
-  this.ctx.imageSmoothingEnabled=true;this.ctx.imageSmoothingQuality='high';
-  this.ctx.setTransform(base.scale,0,0,base.scale,base.dx,base.dy);
-  const landing=clip.artLayout;
-  this.ctx.drawImage(images.terminal,landing.left,landing.top,landing.width,landing.height);
-  this.ctx.setTransform(1,0,0,1,0,0);
-  this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   document.body.classList.add('native-flight');
   return new Promise(resolve => {
    this.pending = resolve;
@@ -126,7 +163,7 @@ export class NativeFlightPlayer {
     this.draw(clip,images,art,elapsed,base);
     if (elapsed < clip.duration*1000) this.raf = requestAnimationFrame(tick);
     else {
-     this.after = clip.id; this.current = null; this.pending = null;
+     this.after = clip.id; this.current = null; this.pending = null;this.activeId=null;
      document.body.classList.remove('native-flight');
      this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height); resolve(true);
     }

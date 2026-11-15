@@ -13,7 +13,7 @@ export class MenuMotion{
   a.finished.then(()=>{if(this.animations.get(element)===a)this.animations.delete(element);},()=>{});return a;
  }
  after(ms,fn){const id=setTimeout(()=>{this.timers.delete(id);fn();},ms);this.timers.add(id);}
- clear(){this.sequence++;this.flight.cancel();document.body.classList.remove('main-arriving');$('#commands').inert=false;for(const a of this.animations.values())a.cancel();this.animations.clear();for(const t of this.timers)clearTimeout(t);this.timers.clear();for(const g of this.ghosts)g.remove();this.ghosts.clear();}
+ clear(){this.sequence++;clearTimeout(this.prefetchTimer);this.flight.cancel();document.body.classList.remove('main-arriving');$('#commands').inert=false;for(const a of this.animations.values())a.cancel();this.animations.clear();for(const t of this.timers)clearTimeout(t);this.timers.clear();for(const g of this.ghosts)g.remove();this.ghosts.clear();}
  ghost(){
   if(this.reduced)return;const c=getComputedStyle(this.art),g=this.art.cloneNode();g.removeAttribute('id');g.className='scene-ghost';g.style.cssText=`left:${c.left};top:${c.top};width:${c.width};height:${c.height};object-fit:${c.objectFit};object-position:${c.objectPosition};opacity:${c.opacity}`;this.frame.append(g);this.ghosts.add(g);
   this.run(g,[{transform:c.transform==='none'?'none':c.transform,opacity:1},{transform:'translate(-190px,95px) rotate(-17deg) scale(.76)',opacity:1,offset:.72},{transform:'translate(-330px,160px) rotate(-24deg) scale(.64)',opacity:0}],{duration:310,easing:'cubic-bezier(.55,0,.85,.35)'});this.after(325,()=>{g.remove();this.ghosts.delete(g);});
@@ -24,7 +24,7 @@ export class MenuMotion{
  commandsIn(delay=0){this.menuUntil=performance.now()+delay+340;$('#commands').inert=true;this.after(delay+340,()=>{$('#commands').inert=false;});document.querySelectorAll('.command').forEach((b,i)=>this.run(b,[{translate:'-200px 30px',opacity:0},{translate:'8px -2px',opacity:1,offset:.78},{translate:'0 0',opacity:1}],{duration:230,delay:delay+i*22,fill:'backwards'}));this.run($('.command-mark'),[{translate:'0 120px',opacity:0},{translate:'0 0',opacity:1}],{duration:250,delay:delay+65,fill:'backwards'});}
  select(i){
   if(this.reduced||document.body.classList.contains('section-open'))return;
-  this.after(100,()=>this.flight.load(SECTION_FLIGHTS[i]).catch(()=>{}));const b=document.querySelectorAll('.command')[i];if(b)this.run(b,[{translate:'0 0'},{translate:'-13px -2px',offset:.3},{translate:'4px 1px',offset:.65},{translate:'0 0'}],{duration:230});
+  clearTimeout(this.prefetchTimer);this.prefetchTimer=setTimeout(()=>this.flight.prefetch(SECTION_FLIGHTS[i]),120);const b=document.querySelectorAll('.command')[i];if(b)this.run(b,[{translate:'0 0'},{translate:'-13px -2px',offset:.3},{translate:'4px 1px',offset:.65},{translate:'0 0'}],{duration:230});
   this.run($('.section-counter'),[{translate:'9px 0',opacity:.25},{translate:'-3px 0',opacity:1,offset:.6},{translate:'0 0',opacity:1}],{duration:180});
  }
  async section(i,plate,animate=true){
