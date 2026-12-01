@@ -36,7 +36,7 @@ This is a static React site: Vercel serves the compiled JavaScript, CSS, images,
 - `src/components/Navigation.jsx`: menu and original bitmap lettering.
 - `src/components/Sections.jsx`: portfolio content, filters, and project details.
 - `src/components/JokerTransition.jsx`: React wrapper around the Canvas player.
-- `src/components/StarBackground.jsx`: code-drawn SVG stars, anchored to each illustration's size and position; CSS animates a single bounded layer without color filters.
+- `src/components/StarBackground.jsx`: code-drawn stars rasterized into a clipped canvas, anchored to each illustration. Background drift pauses during character flights and when motion is disabled.
 - `src/lib/data.js`: education, projects, experience, skills, and links.
 - `src/lib/motion.js` and `native-flights.js`: animation sequencing and frame playback.
 - `scripts/build.mjs`: esbuild bundle and static-file build.
@@ -60,3 +60,5 @@ The SVG background was compared against the previous filtered PNG in headless Ch
 The résumé download is a text portfolio summary; the Contact section provides an email link to request the latest résumé. Game asset attribution and conversion details are in [ASSETS.md](ASSETS.md).
 
 The player prepares up to 60 samples per second, retains decoded clips within a 384 MiB bitmap budget (96 MiB on devices reporting 2 GiB RAM or less), and closes evicted bitmaps. It cancels obsolete hover preloads and resizes the landing bitmap once during preparation. Skills was re-rendered without its independent hand-camera and screen-joint overrides; the original Steam landing illustration is unchanged. Versioned frame folders receive immutable cache headers on Vercel. See provenance/ANIMATION-LOADING.json for measured startup improvements and remaining frame-rate limits.
+
+The December 1 background update replaces CSS clipping with a bounded canvas and a cached repeating tile. Slow star drift updates at most 20 times per second, pauses during character flights, and resumes without jumping forward. In a sequential 1920×1032 headless Chromium comparison, median draw intervals improved from 26–40 ms to 19–26 ms. This environment still does not sustain 60 fps throughout. Navigation, motion-off, cache reuse, eviction, and interrupted transitions passed. See `provenance/CANVAS-STARS.json`.

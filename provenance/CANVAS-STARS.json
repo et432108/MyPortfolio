@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-01",
+  "viewport": {
+    "width": 1920,
+    "height": 1032
+  },
+  "environment": "Local headless Chromium; sequential comparisons, not a device-wide FPS guarantee",
+  "baseline": {
+    "results": [
+      {
+        "section": 3,
+        "loads": [
+          111.60000000149012,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 85.85543823242188,
+        "cacheKeys": [
+          0,
+          10
+        ],
+        "totalMs": 517.3000000007451,
+        "startDelayMs": 143.90000000223517,
+        "draws": 11,
+        "medianGap": 38.100000001490116,
+        "maxDrawMs": 0.10000000149011612
+      },
+      {
+        "section": 0,
+        "loads": [
+          153.20000000298023,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 184.07587432861328,
+        "cacheKeys": [
+          0,
+          10,
+          20
+        ],
+        "totalMs": 701.3999999985099,
+        "startDelayMs": 179.59999999776483,
+        "draws": 15,
+        "medianGap": 34.600000001490116,
+        "maxDrawMs": 0.20000000298023224
+      },
+      {
+        "section": 4,
+        "loads": [
+          78.5,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 221.54911422729492,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41
+        ],
+        "totalMs": 333,
+        "startDelayMs": 87,
+        "draws": 8,
+        "medianGap": 31.5,
+        "maxDrawMs": 0.09999999776482582
+      },
+      {
+        "section": 5,
+        "loads": [
+          108.5,
+          0.30000000074505806
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41,
+          35
+        ],
+        "totalMs": 465.1000000014901,
+        "startDelayMs": 132.80000000074506,
+        "draws": 13,
+        "medianGap": 29.100000001490116,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 3,
+        "loads": [
+          0,
+          0
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          20,
+          41,
+          35,
+          10
+        ],
+        "totalMs": 376.1000000014901,
+        "startDelayMs": 31.100000001490116,
+        "draws": 10,
+        "medianGap": 40.100000001490116,
+        "maxDrawMs": 0.10000000149011612
+      },
+      {
+        "section": 0,
+        "loads": [
+          0,
+          0.10000000149011612
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          41,
+          35,
+          10,
+          20
+        ],
+        "totalMs": 548.5,
+        "startDelayMs": 35.30000000074506,
+        "draws": 13,
+        "medianGap": 38.5,
+        "maxDrawMs": 0.10000000149011612
+      },
+      {
+        "section": 4,
+        "loads": [
+          0,
+          0
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          35,
+          10,
+          20,
+          41
+        ],
+        "totalMs": 286.5,
+        "startDelayMs": 38.899999998509884,
+        "draws": 10,
+        "medianGap": 25.900000002235174,
+        "maxDrawMs": 0.10000000149011612
+      },
+      {
+        "section": 5,
+        "loads": [
+          0.10000000149011612,
+          0.09999999776482582
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41,
+          35
+        ],
+        "totalMs": 361.5999999977648,
+        "startDelayMs": 28.099999997764826,
+        "draws": 12,
+        "medianGap": 29.700000002980232,
+        "maxDrawMs": 0.10000000149011612
+      }
+    ],
+    "errors": []
+  },
+  "after": {
+    "results": [
+      {
+        "section": 3,
+        "loads": [
+          126.30000000074506,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 85.85543823242188,
+        "cacheKeys": [
+          0,
+          10
+        ],
+        "totalMs": 483.19999999925494,
+        "startDelayMs": 135.80000000074506,
+        "draws": 17,
+        "medianGap": 21.5,
+        "maxDrawMs": 0.10000000149011612
+      },
+      {
+        "section": 0,
+        "loads": [
+          253,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 184.07587432861328,
+        "cacheKeys": [
+          0,
+          10,
+          20
+        ],
+        "totalMs": 788.8999999985099,
+        "startDelayMs": 277.19999999925494,
+        "draws": 21,
+        "medianGap": 20.700000002980232,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 4,
+        "loads": [
+          71.90000000223517,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 221.54911422729492,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41
+        ],
+        "totalMs": 318.9000000022352,
+        "startDelayMs": 83.10000000149012,
+        "draws": 14,
+        "medianGap": 18.700000002980232,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 5,
+        "loads": [
+          113.90000000223517,
+          0.09999999776482582
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41,
+          35
+        ],
+        "totalMs": 459.69999999925494,
+        "startDelayMs": 134.10000000149012,
+        "draws": 17,
+        "medianGap": 18.899999998509884,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 3,
+        "loads": [
+          0,
+          0.5
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          20,
+          41,
+          35,
+          10
+        ],
+        "totalMs": 370,
+        "startDelayMs": 28.100000001490116,
+        "draws": 15,
+        "medianGap": 22.699999999254942,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 0,
+        "loads": [
+          0,
+          0.19999999925494194
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          41,
+          35,
+          10,
+          20
+        ],
+        "totalMs": 536.1000000014901,
+        "startDelayMs": 26.100000001490116,
+        "draws": 19,
+        "medianGap": 26,
+        "maxDrawMs": 0.20000000298023224
+      },
+      {
+        "section": 4,
+        "loads": [
+          0,
+          0
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          35,
+          10,
+          20,
+          41
+        ],
+        "totalMs": 282.1000000014901,
+        "startDelayMs": 25.199999999254942,
+        "draws": 13,
+        "medianGap": 20.199999999254942,
+        "maxDrawMs": 0.19999999925494194
+      },
+      {
+        "section": 5,
+        "loads": [
+          0,
+          0
+        ],
+        "cacheBudget": 402653184,
+        "cacheMB": 264.2849464416504,
+        "cacheKeys": [
+          0,
+          10,
+          20,
+          41,
+          35
+        ],
+        "totalMs": 339.1000000014901,
+        "startDelayMs": 20.300000000745058,
+        "draws": 15,
+        "medianGap": 23.100000001490116,
+        "maxDrawMs": 0.10000000149011612
+      }
+    ],
+    "errors": []
+  },
+  "lifecycle": {
+    "cacheReused": true,
+    "obsoletePrefetchCancelled": true,
+    "evictionClosesBitmap": true,
+    "rapidNavigation": true,
+    "allSixSections": true,
+    "motionOff": true,
+    "errors": []
+  }
+}

@@ -14,7 +14,6 @@ const stars = [[66,78,1.12,-14],[292,56,.82,18],[199,265,1.62,-9],[416,365,1.12,
 const copies = stars.flatMap(([x,y,s,a]) => [-440,0,440].flatMap(dx => [-440,0,440].map(dy =>
   `<use href="#star" transform="translate(${x+dx} ${y+dy}) rotate(${a}) scale(${s})"/>`))).join('');
 const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440"><defs><g id="star">${rings}</g></defs><path fill="${paper}" d="M0 0h440v440H0z"/>${copies}</svg>`;
-const tileUrl = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
 
 // Boundaries are expressed in the *illustration's* coordinate system, rather
 // than viewport percentages. They follow its responsive placement and scaling.
@@ -57,10 +56,36 @@ export const StarBackground = memo(function StarBackground() {
   useLayoutEffect(() => {
     const element = host.current, art = document.querySelector('#camp-art');
     const stage = document.querySelector('#game-frame');
-    let scheduled = 0;
+    let scheduled=0, animation=0, disposed=false, drawing=null, last=0, previous=0, phase=0;
+    const source=new Image();source.src=`data:image/svg+xml,${encodeURIComponent(tile)}`;
+    source.onload=()=>{if(!disposed)align();};
+    const canvas=element.firstElementChild, ctx=canvas.getContext('2d');
+    function paint(time){
+      if(drawing&&source.complete&&source.naturalWidth){
+        const {polygon,x,y,w,h,tileSize,left,top,pattern}=drawing;
+        ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();
+        polygon.forEach((p,i)=>i?ctx.lineTo(p[0]-x,p[1]-y):ctx.moveTo(p[0]-x,p[1]-y));ctx.closePath();ctx.clip();
+        const drift=(phase%16000)/16000*tileSize;
+        const ox=((left-x+drift)%tileSize+tileSize)%tileSize-tileSize;
+        const oy=((top-y-drift)%tileSize+tileSize)%tileSize-tileSize;
+        if(pattern){ctx.translate(ox,oy);ctx.fillStyle=pattern;ctx.fillRect(-ox,-oy,w,h);}
+        ctx.restore();
+      }
+    }
+    function tick(time){
+      if(disposed)return;
+      const paused=document.hidden||document.body.classList.contains('motion-paused')||document.body.classList.contains('native-flight');
+      if(!paused){
+        phase+=previous?Math.min(time-previous,100):0;
+        if(time-last>=50){paint(time);last=time;}
+      }
+      previous=time;
+      animation=requestAnimationFrame(tick);
+    }
+    animation=requestAnimationFrame(tick);
     function align() {
       scheduled = 0;
-      if (!art.naturalWidth || !art.naturalHeight) return;
+      if (disposed || !art.naturalWidth || !art.naturalHeight) return;
       const css = getComputedStyle(art);
       const boxW = parseFloat(css.width), boxH = parseFloat(css.height);
       const scale = css.objectFit==='contain'
@@ -80,11 +105,11 @@ export const StarBackground = memo(function StarBackground() {
       const tileSize = Math.round(440*Math.min(width/1024,1.35));
       Object.assign(element.style, {
         left:`${x}px`, top:`${y}px`, width:`${w}px`, height:`${h}px`,
-        clipPath:`polygon(${polygon.map(p=>`${p[0]-x}px ${p[1]-y}px`).join(',')})`,
+        clipPath:'none', background:'transparent',
       });
-      element.style.setProperty('--star-tile',`${tileSize}px`);
-      element.style.setProperty('--star-origin-x',`${left-x}px`);
-      element.style.setProperty('--star-origin-y',`${top-y}px`);
+      const stamp=document.createElement('canvas');stamp.width=stamp.height=tileSize;
+      if(source.complete&&source.naturalWidth)stamp.getContext('2d').drawImage(source,0,0,tileSize,tileSize);
+      drawing={polygon,x,y,w,h,tileSize,left,top,pattern:ctx.createPattern(stamp,'repeat')};canvas.width=Math.ceil(w);canvas.height=Math.ceil(h);paint(performance.now());
       element.dataset.scene = scene;
     }
     function schedule() {
@@ -99,6 +124,7 @@ export const StarBackground = memo(function StarBackground() {
     window.addEventListener('resize',schedule);
     align();
     return () => {
+      disposed=true;source.onload=null;cancelAnimationFrame(animation);
       cancelAnimationFrame(scheduled);
       poseObserver.disconnect(); resizeObserver.disconnect();
       art.removeEventListener('load',align);
@@ -106,6 +132,6 @@ export const StarBackground = memo(function StarBackground() {
     };
   }, []);
   return <div id="native-background" ref={host} aria-hidden="true">
-    <div className="star-field" style={{backgroundImage:tileUrl}} />
+    <canvas style={{display:'block',width:'100%',height:'100%'}} />
   </div>;
 });
