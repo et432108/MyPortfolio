@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 export class NativeFlightPlayer {
  constructor() {
   this.canvas = $('#flight-canvas');
-  this.ctx = this.canvas.getContext('2d', {alpha:true});
+  this.ctx = this.canvas.getContext('2d', {alpha:true,desynchronized:true});
   this.cache = new Map(); this.generation = 0; this.current = null;
   this.cacheBudget = (navigator.deviceMemory && navigator.deviceMemory<=2 ? 96 : 384)*1024*1024;
   this.manifest = fetch('assets/native/flights/manifest.json').then(r => {
@@ -103,12 +103,12 @@ export class NativeFlightPlayer {
   const imageScale = style.objectFit === 'contain'
    ? Math.min(width/art.naturalWidth,height/art.naturalHeight) : width/art.naturalWidth;
   const scale = art.naturalWidth*imageScale/clip.artLayout.width;
-  if (this.canvas.width !== frame.clientWidth || this.canvas.height !== frame.clientHeight) {
-   this.canvas.width = frame.clientWidth; this.canvas.height = frame.clientHeight;
-  }
+  const raster=Math.min(1,960/frame.clientWidth);
+  const w=Math.round(frame.clientWidth*raster),h=Math.round(frame.clientHeight*raster);
+  if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
   this.canvas.style.opacity = style.opacity;
-  return {scale,dx:parseFloat(style.left)-clip.artLayout.left*scale,
-   dy:parseFloat(style.top)-clip.artLayout.top*scale};
+  return {scale:scale*raster,dx:(parseFloat(style.left)-clip.artLayout.left*scale)*raster,
+   dy:(parseFloat(style.top)-clip.artLayout.top*scale)*raster};
  }
  draw(clip,images,art,elapsed,base=this.layout(clip,art)) {
   const nativeDuration = clip.nativeDuration*1000;

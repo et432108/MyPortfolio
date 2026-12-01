@@ -59,11 +59,11 @@ export const StarBackground = memo(function StarBackground() {
     let scheduled=0, animation=0, disposed=false, drawing=null, last=0, previous=0, phase=0;
     const source=new Image();source.src=`data:image/svg+xml,${encodeURIComponent(tile)}`;
     source.onload=()=>{if(!disposed)align();};
-    const canvas=element.firstElementChild, ctx=canvas.getContext('2d');
+    const canvas=element.firstElementChild, ctx=canvas.getContext('2d',{desynchronized:true});
     function paint(time){
       if(drawing&&source.complete&&source.naturalWidth){
         const {polygon,x,y,w,h,tileSize,left,top,pattern}=drawing;
-        ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();
+        ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();
         polygon.forEach((p,i)=>i?ctx.lineTo(p[0]-x,p[1]-y):ctx.moveTo(p[0]-x,p[1]-y));ctx.closePath();ctx.clip();
         const drift=(phase%16000)/16000*tileSize;
         const ox=((left-x+drift)%tileSize+tileSize)%tileSize-tileSize;
@@ -74,10 +74,10 @@ export const StarBackground = memo(function StarBackground() {
     }
     function tick(time){
       if(disposed)return;
-      const paused=document.hidden||document.body.classList.contains('motion-paused')||document.body.classList.contains('native-flight');
+      const paused=document.hidden||document.body.classList.contains('motion-paused');
       if(!paused){
         phase+=previous?Math.min(time-previous,100):0;
-        if(time-last>=50){paint(time);last=time;}
+        if(time-last>=15){paint(time);last=time;}
       }
       previous=time;
       animation=requestAnimationFrame(tick);
@@ -109,7 +109,7 @@ export const StarBackground = memo(function StarBackground() {
       });
       const stamp=document.createElement('canvas');stamp.width=stamp.height=tileSize;
       if(source.complete&&source.naturalWidth)stamp.getContext('2d').drawImage(source,0,0,tileSize,tileSize);
-      drawing={polygon,x,y,w,h,tileSize,left,top,pattern:ctx.createPattern(stamp,'repeat')};canvas.width=Math.ceil(w);canvas.height=Math.ceil(h);paint(performance.now());
+      drawing={polygon,x,y,w,h,tileSize,left,top,pattern:ctx.createPattern(stamp,'repeat')};const resolution=Math.min(1,640/Math.max(w,h));canvas.width=Math.max(1,Math.ceil(w*resolution));canvas.height=Math.max(1,Math.ceil(h*resolution));paint(performance.now());
       element.dataset.scene = scene;
     }
     function schedule() {

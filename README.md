@@ -36,7 +36,7 @@ This is a static React site: Vercel serves the compiled JavaScript, CSS, images,
 - `src/components/Navigation.jsx`: menu and original bitmap lettering.
 - `src/components/Sections.jsx`: portfolio content, filters, and project details.
 - `src/components/JokerTransition.jsx`: React wrapper around the Canvas player.
-- `src/components/StarBackground.jsx`: code-drawn stars rasterized into a clipped canvas, anchored to each illustration. Background drift pauses during character flights and when motion is disabled.
+- `src/components/StarBackground.jsx`: code-drawn stars rasterized into a clipped canvas, anchored to each illustration. Background drift continues during character flights and stops when motion is disabled.
 - `src/lib/data.js`: education, projects, experience, skills, and links.
 - `src/lib/motion.js` and `native-flights.js`: animation sequencing and frame playback.
 - `scripts/build.mjs`: esbuild bundle and static-file build.
@@ -62,3 +62,5 @@ The résumé download is a text portfolio summary; the Contact section provides 
 The player prepares up to 60 samples per second, retains decoded clips within a 384 MiB bitmap budget (96 MiB on devices reporting 2 GiB RAM or less), and closes evicted bitmaps. It cancels obsolete hover preloads and resizes the landing bitmap once during preparation. Skills was re-rendered without its independent hand-camera and screen-joint overrides; the original Steam landing illustration is unchanged. Versioned frame folders receive immutable cache headers on Vercel. See provenance/ANIMATION-LOADING.json for measured startup improvements and remaining frame-rate limits.
 
 The December 1 background update replaces CSS clipping with a bounded canvas and a cached repeating tile. Slow star drift updates at most 20 times per second, pauses during character flights, and resumes without jumping forward. In a sequential 1920×1032 headless Chromium comparison, median draw intervals improved from 26–40 ms to 19–26 ms. This environment still does not sustain 60 fps throughout. Navigation, motion-off, cache reuse, eviction, and interrupted transitions passed. See `provenance/CANVAS-STARS.json`.
+
+Fullscreen follow-up: star drawing now follows display frames (up to 60 Hz) instead of a 20 Hz timer, with a 640-pixel backing-surface limit. Character playback uses a maximum 960-pixel-wide canvas while landing artwork stays at its original resolution. This trades some animation sharpness for less raster work. Canvas contexts request lower-latency presentation when supported. At 2560×1440, headless transition medians measured 23–31 ms versus 23–49 ms before; star drawing measured about 42 ms/frame in this software-rendered test, so sustained 60 fps is not verified. See `provenance/FULLSCREEN-PERFORMANCE.json`.
