@@ -27,6 +27,8 @@ function panelIndex(view) {
 }
 
 export function App() {
+  const [boot,setBoot]=useState({state:'loading',progress:0});
+  const bootAttempt=useRef(0);
   const [selected, setSelected] = useState(0);
   const [view, setView] = useState(null);
   const [reduced, setReduced] = useState(savedMotion);
@@ -36,6 +38,21 @@ export function App() {
   const lastFocused = useRef(null), selection = useRef(0), generation = useRef(0), opening = useRef(false);
   const sounds = useRef({}), soundOn = useRef(false);
 
+  function revealPortfolio(){
+    document.body.classList.remove('boot-loading');
+    setBoot({state:'ready',progress:1});
+    if(location.hash)openRoute();else motion.current.enter();
+  }
+  async function preparePortfolio(){
+    const attempt=++bootAttempt.current;
+    setBoot({state:'loading',progress:0});
+    try{
+      await motion.current.flight.prepareAll(progress=>{if(attempt===bootAttempt.current)setBoot({state:'loading',progress});},initialReduced.current);
+      if(attempt===bootAttempt.current)revealPortfolio();
+    }catch{
+      if(attempt===bootAttempt.current){bootAttempt.current++;setBoot({state:'error',progress:0});}
+    }
+  }
   function sound(name) {
     const audio = sounds.current[name];
     if (!soundOn.current || !audio) return;
@@ -152,10 +169,10 @@ export function App() {
       framework:'react', type:'steam-keyframe-flights-and-original-menu-art',
       plates:sections.map(s=>s.plate), flightIds:SECTION_FLIGHTS, motion:motion.current,
     };
-    if (location.hash) openRoute();
-    else motion.current.enter();
+    document.getElementById('boot-splash')?.remove();
+    preparePortfolio();
     return () => {
-      generation.current++;
+      bootAttempt.current++;generation.current++;
       removeEventListener('resize',resizeStage);
       for (const audio of Object.values(sounds.current)) audio.pause();
       delete window.portfolioScene;
@@ -173,6 +190,7 @@ export function App() {
 
   useEffect(() => {
     function keydown(event) {
+      if(boot.state!=='ready')return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
       if (dialog.current.open) return;
       if (event.key==='Escape' && opening.current) {
@@ -189,17 +207,26 @@ export function App() {
       if (event.key.toLowerCase()==='q') { event.preventDefault(); openUtility('quick'); }
     }
     document.addEventListener('keydown',keydown);
-    addEventListener('hashchange',openRoute);
+    const handleRoute=()=>{if(boot.state==='ready')openRoute();};
+    addEventListener('hashchange',handleRoute);
     return () => {
       document.removeEventListener('keydown',keydown);
-      removeEventListener('hashchange',openRoute);
+      removeEventListener('hashchange',handleRoute);
     };
   });
 
   return <>
+    {boot.state!=='ready'&&<div className="portfolio-loader" role="status" aria-live="polite">
+      <div className="loader-symbol" aria-hidden="true">★</div>
+      <p>{boot.state==='error'?'Couldn’t load the animations.':'Loading…'}</p>
+      {boot.state==='loading'?<progress value={boot.progress} max="1" aria-label="Preparing portfolio"/>:<div>
+        <button onClick={preparePortfolio}>Retry</button>
+        <button onClick={()=>{bootAttempt.current++;motion.current.setReduced(true,false);setReduced(true);revealPortfolio();}}>Continue without motion</button>
+      </div>}
+    </div>}
     <svg width="0" height="0" aria-hidden="true"><defs><filter id="red-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" /></filter></defs></svg>
     <a className="skip-link" href="#commands" onClick={e => { e.preventDefault(); buttons.current[selection.current]?.focus(); }}>Skip to navigation</a>
-    <div id="game-frame">
+    <div id="game-frame" inert={boot.state!=='ready'} aria-hidden={boot.state!=='ready'}>
       <StarBackground />
       <JokerTransition ref={motion} initialReduced={initialReduced.current} />
       <header>

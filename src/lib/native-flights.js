@@ -10,7 +10,9 @@ export class NativeFlightPlayer {
    if (!r.ok) throw Error('Animation manifest unavailable');
    return r.json();
   });
-  this.load(0).catch(() => {});this.prepareFirstSelections();
+  // Startup owns preparation so the menu cannot become interactive early.
+  this.decodeScale=this.cacheBudget<128*1024*1024?.45:this.cacheBudget<400*1024*1024?.9:1;
+  this.landingImages=new Map();
  }
  async load(id, {prefetch=false}={}) {
   if (this.cache.has(id)) {
@@ -43,7 +45,7 @@ export class NativeFlightPlayer {
     return bitmap;
    };
    // Landing art must download alongside the pack, not after it.
-   const landing=decode(clip.artLayout.src,{resizeWidth:Math.round(clip.artLayout.width),resizeHeight:Math.round(clip.artLayout.height),resizeQuality:'high'});
+   const landing=decode(clip.artLayout.src,{resizeWidth:Math.round(clip.artLayout.width*this.decodeScale),resizeHeight:Math.round(clip.artLayout.height*this.decodeScale),resizeQuality:'high'});
    landing.catch(()=>{});
    // Fetch the selected frames together, avoiding a network round trip per frame.
    const pack=source.pack;
@@ -62,7 +64,7 @@ export class NativeFlightPlayer {
      if(payload){
       entry.controller.signal.throwIfAborted();
       const [offset,size]=pack.ranges[index];
-      const bitmap=await createImageBitmap(payload.slice(offset,offset+size,'image/webp'));
+      const r=clip.frameRects[index],bitmap=await createImageBitmap(payload.slice(offset,offset+size,'image/webp'),{resizeWidth:Math.max(1,Math.round(r[2]*this.decodeScale)),resizeHeight:Math.max(1,Math.round(r[3]*this.decodeScale)),resizeQuality:'high'});
       if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
       images[index]=bitmap;
      }else images[index] = await decode(clip.frames[index]);
@@ -91,13 +93,17 @@ export class NativeFlightPlayer {
   this.load(id).catch(()=>{});
   return this.cache.get(id).ready;
  }
- async prepareFirstSelections(){
-  if(this.destroyed||navigator.connection?.saveData||document.body.classList.contains('motion-paused')||this.cacheBudget<400*1024*1024)return;
-  const ids=[20,5,30,10,35,41];
-  // Two decoders prepare entrances during the opening animation, within the
-  // desktop cache budget. Input can promote any pending clip immediately.
-  const worker=async()=>{while(ids.length&&!this.destroyed){const id=ids.shift();await this.load(id,{prefetch:true}).catch(()=>{});}};
+ async prepareAll(onProgress=()=>{},reduced=false){
+  const manifest=await this.manifest.catch(()=>{
+   this.manifest=fetch('assets/native/flights/manifest.json').then(r=>{if(!r.ok)throw Error('Animation manifest unavailable');return r.json();});return this.manifest;
+  }),clips=reduced?[]:manifest.clips;
+  const urls=[...new Set([...manifest.clips.map(c=>c.artLayout.src),'assets/native/menu-atlas-3.png','assets/native/menu-atlas-5.png','assets/native/menu-atlas-7.png'])];
+  let completed=0;const tasks=[...clips.map(c=>async()=>{await this.load(c.id);}),...urls.map(url=>async()=>{if(this.landingImages.has(url))return;const img=new Image();img.src=url;await img.decode();this.landingImages.set(url,img);})];
+  const total=tasks.length;
+  const worker=async()=>{while(tasks.length&&!this.destroyed){const task=tasks.shift();await task();onProgress(++completed/total);}};
   await Promise.all([worker(),worker()]);
+  if(this.destroyed)throw Error('Player closed');
+  if(!reduced&&clips.some(c=>!this.cache.get(c.id)?.value))throw Error('Animations were not retained');
  }
  warmMenu(){
   if(this.warming||this.destroyed||navigator.connection?.saveData)return;
@@ -142,7 +148,7 @@ export class NativeFlightPlayer {
    entry.controller.abort();
    if(entry.value){for(const image of entry.value.images)image.close();entry.value.images.terminal.close();}
   }
-  this.cache.clear();
+  this.cache.clear();this.landingImages=new Map();
  }
  cancel() {
   this.generation++;
@@ -178,7 +184,7 @@ export class NativeFlightPlayer {
   if(elapsed>=nativeDuration&&images.terminal){
    const l=clip.artLayout;ctx.drawImage(images.terminal,l.left,l.top,l.width,l.height);
   }else{
-   const r=clip.frameRects[index];ctx.drawImage(images[index],r[0],r[1]);
+   const r=clip.frameRects[index];ctx.drawImage(images[index],r[0],r[1],r[2],r[3]);
   }
   ctx.setTransform(1,0,0,1,0,0);
   this.current={id:clip.id,index,frames:images.length,elapsed,fps:clip.fps};
