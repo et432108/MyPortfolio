@@ -44,6 +44,7 @@ export function App() {
   }
   function select(index, withSound=true) {
     const next = (index+sections.length)%sections.length;
+    if(next===selection.current&&!reduced)motion.current?.flight.prefetch(SECTION_FLIGHTS[next]);
     if (next!==selection.current) {
       if (withSound) sound('cursor');
       motion.current?.select(next);

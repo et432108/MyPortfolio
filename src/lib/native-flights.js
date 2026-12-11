@@ -5,7 +5,7 @@ export class NativeFlightPlayer {
   this.canvas = $('#flight-canvas');
   this.ctx = this.canvas.getContext('2d', {alpha:true,desynchronized:true});
   this.cache = new Map(); this.generation = 0; this.current = null;
-  this.cacheBudget = (navigator.deviceMemory && navigator.deviceMemory<=2 ? 96 : 384)*1024*1024;
+  this.cacheBudget = (navigator.deviceMemory && navigator.deviceMemory<=2 ? 96 : navigator.deviceMemory>=8 ? 448 : 384)*1024*1024;
   this.manifest = fetch('assets/native/flights/manifest.json').then(r => {
    if (!r.ok) throw Error('Animation manifest unavailable');
    return r.json();
@@ -16,7 +16,7 @@ export class NativeFlightPlayer {
   if (this.cache.has(id)) {
    const entry = this.cache.get(id);
    if(!prefetch)entry.prefetch=false;
-   this.cache.delete(id); this.cache.set(id,entry); return entry.promise;
+   this.cache.delete(id); this.cache.set(id,entry); this.trim(id); return entry.promise;
   }
   const entry={controller:new AbortController(),prefetch,bytes:0,value:null};
   this.cache.set(id,entry);
@@ -80,6 +80,28 @@ export class NativeFlightPlayer {
   try { return await job; }
   catch (error) { if (this.cache.get(id) === entry) this.cache.delete(id); throw error; }
  }
+ warmMenu(){
+  if(this.warming||this.destroyed||navigator.connection?.saveData)return;
+  this.warming=true;
+  const queue=[20,5,30,10,35,41];
+  const step=async()=>{
+   if(this.destroyed)return;
+   if(document.hidden||document.body.classList.contains('motion-paused')||document.body.classList.contains('section-open')||this.activeId!==null&&this.activeId!==undefined||[...this.cache.values()].some(e=>!e.prefetch&&!e.value)){
+    this.warmTimer=setTimeout(step,500);return;
+   }
+   const id=queue.shift();if(id===undefined){this.warming=false;return;}
+   try{
+    const manifest=await this.manifest,c=manifest.clips.find(c=>c.id===id);
+    const bytes=c.pack.indices.reduce((n,i)=>n+c.frameRects[i][2]*c.frameRects[i][3]*4,0)+c.artLayout.width*c.artLayout.height*4;
+    const used=[...this.cache.values()].reduce((n,e)=>n+e.bytes,0);
+    if(this.cache.has(id)||used+bytes<=this.cacheBudget)await this.load(id,{prefetch:true});
+    // On small-memory devices warm the browser cache without retaining bitmaps.
+    else await fetch(c.pack.url,{priority:'low'});
+   }catch{}
+   if(!this.destroyed)this.warmTimer=setTimeout(step,100);
+  };
+  this.warmTimer=setTimeout(step,350);
+ }
  prefetch(id){
   for(const [key,entry]of this.cache){
    if(key!==id&&entry.prefetch&&!entry.value&&key!==this.activeId){entry.controller.abort();this.cache.delete(key);}
@@ -96,7 +118,7 @@ export class NativeFlightPlayer {
   }
  }
  destroy(){
-  this.cancel();
+  this.destroyed=true;clearTimeout(this.warmTimer);this.cancel();
   for(const entry of this.cache.values()){
    entry.controller.abort();
    if(entry.value){for(const image of entry.value.images)image.close();entry.value.images.terminal.close();}
