@@ -42,7 +42,8 @@ export class MenuMotion{
  async section(i,plate,animate=true){
   this.clear();const sequence=this.sequence,id=SECTION_FLIGHTS[i];
   if(animate&&!this.reduced&&this.nativeFaceVerified){
-   // Keep the current screen visible until the whole next movement is decoded.
+   // Give cold selections an immediate visual response while frames prepare.
+   if(!this.flight.cache.get(id)?.value)this.wipe();
    await this.flight.load(id).catch(()=>null);if(sequence!==this.sequence)return false;
   }
   document.body.classList.add('section-open');document.body.dataset.section=i;this.art.src='assets/native/'+plate;

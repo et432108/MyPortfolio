@@ -66,13 +66,21 @@ export function App() {
     select(index, false);
     opening.current = true;
     sound('open');
+    // Content must never wait for a network-bound decorative animation.
+    const ready=!!player.flight.cache.get(SECTION_FLIGHTS[index])?.value;
+    if(!ready||!animate||player.reduced){
+      setView({ kind:'section', index });
+      routeTo(sections[index].slug);
+    }
     const completed = await player.section(index, sections[index].plate, animate);
     if (request!==generation.current) return;
     if (!completed) await player.section(index, sections[index].plate, false);
     if (request!==generation.current) return;
     opening.current = false;
-    setView({ kind:'section', index });
-    routeTo(sections[index].slug);
+    if(ready&&animate&&!player.reduced){
+      setView({ kind:'section', index });
+      routeTo(sections[index].slug);
+    }
   }
   function openProject(id) {
     if (!projects.some(p=>p.id===id)) return;
