@@ -41,10 +41,25 @@ export class NativeFlightPlayer {
     if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
     return bitmap;
    };
+   // Fetch the selected frames together, avoiding a network round trip per frame.
+   const pack=source.pack;
+   const packed=pack&&pack.indices.length===indices.length&&pack.indices.every((v,i)=>v===indices[i]);
+   let payload=null;
+   if(packed){
+    const response=await fetch(pack.url,{signal:entry.controller.signal});
+    if(!response.ok)throw Error(`Animation pack unavailable: ${response.status}`);
+    payload=await response.blob();
+   }
    const worker = async () => {
     while (next < images.length) {
      const index = next++;
-     images[index] = await decode(clip.frames[index]);
+     if(payload){
+      entry.controller.signal.throwIfAborted();
+      const [offset,size]=pack.ranges[index];
+      const bitmap=await createImageBitmap(payload.slice(offset,offset+size,'image/webp'));
+      if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
+      images[index]=bitmap;
+     }else images[index] = await decode(clip.frames[index]);
     }
    };
    const prepareLanding=async()=>{
