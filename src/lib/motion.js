@@ -19,7 +19,19 @@ export class MenuMotion{
   this.run(g,[{transform:c.transform==='none'?'none':c.transform,opacity:1},{transform:'translate(-190px,95px) rotate(-17deg) scale(.76)',opacity:1,offset:.72},{transform:'translate(-330px,160px) rotate(-24deg) scale(.64)',opacity:0}],{duration:310,easing:'cubic-bezier(.55,0,.85,.35)'});this.after(325,()=>{g.remove();this.ghosts.delete(g);});
  }
  wipe(reverse=false){this.run($('#scene-wipe'),[{transform:`translateX(${reverse?'125%':'-125%'}) skewX(-25deg)`,opacity:1},{transform:'translateX(0) skewX(-25deg)',opacity:1,offset:.45},{transform:`translateX(${reverse?'-140%':'140%'}) skewX(-25deg)`,opacity:1}],{duration:470,easing:'cubic-bezier(.7,0,.2,1)'});}
- async enter(){this.clear();if(this.reduced||!this.nativeFaceVerified)return;document.body.classList.add('main-arriving');const ok=await this.flight.play(0);if(!ok){document.body.classList.remove('main-arriving');return;}document.body.classList.remove('main-arriving');this.commandsIn(0);this.run($('.menu-heading'),[{translate:'90px -20px',opacity:0},{translate:'0 0',opacity:1}],{duration:180});}
+ async enter(){
+  this.clear();if(this.reduced||!this.nativeFaceVerified)return;
+  const sequence=this.sequence;
+  // Keep navigation visible and usable while cold-cache frames download.
+  try{await this.flight.load(0);}catch{return;}
+  if(sequence!==this.sequence||this.reduced||document.body.classList.contains('section-open'))return;
+  document.body.classList.add('main-arriving');
+  const ok=await this.flight.play(0);
+  if(sequence!==this.sequence)return;
+  document.body.classList.remove('main-arriving');
+  if(!ok)return;
+  this.commandsIn(0);this.run($('.menu-heading'),[{translate:'90px -20px',opacity:0},{translate:'0 0',opacity:1}],{duration:180});
+ }
  canHover(){return performance.now()>(this.menuUntil||0);}
  commandsIn(delay=0){this.menuUntil=performance.now()+delay+340;$('#commands').inert=true;this.after(delay+340,()=>{$('#commands').inert=false;});document.querySelectorAll('.command').forEach((b,i)=>this.run(b,[{translate:'-200px 30px',opacity:0},{translate:'8px -2px',opacity:1,offset:.78},{translate:'0 0',opacity:1}],{duration:230,delay:delay+i*22,fill:'backwards'}));this.run($('.command-mark'),[{translate:'0 120px',opacity:0},{translate:'0 0',opacity:1}],{duration:250,delay:delay+65,fill:'backwards'});}
  select(i){

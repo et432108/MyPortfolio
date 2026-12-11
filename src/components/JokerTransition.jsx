@@ -18,7 +18,7 @@ export const JokerTransition = memo(forwardRef(function JokerTransition({ initia
 
   return <>
     <canvas id="flight-canvas" width="1280" height="720" aria-hidden="true" />
-    <img id="camp-art" src="assets/native/camp-top.png" alt="" aria-hidden="true" />
+    <img fetchPriority="high" decoding="async" id="camp-art" src="assets/native/camp-top.png" alt="" aria-hidden="true" />
     <div id="scene-wipe" aria-hidden="true" />
     <div id="load-status" role="status" />
   </>;

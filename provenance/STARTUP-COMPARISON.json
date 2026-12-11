@@ -1,0 +1,68 @@
+[
+  {
+    "url": "http://127.0.0.1:58967/",
+    "readyMs": 926.5999999977648,
+    "firstUsableMenuMs": 87.3,
+    "ttfbMs": 9,
+    "domContentLoadedMs": 58.30000000074506,
+    "medianFrameMs": 16.699999999999932,
+    "p95FrameMs": 33.39999999999998,
+    "requests": 30,
+    "transferBytes": 2246603,
+    "paints": [
+      {
+        "name": "first-paint",
+        "ms": 132
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 132
+      }
+    ],
+    "errors": []
+  },
+  {
+    "url": "https://www.ethanpacheco.dev/",
+    "readyMs": 4642.10000000149,
+    "firstUsableMenuMs": 4623.2,
+    "ttfbMs": 3146.10000000149,
+    "domContentLoadedMs": 3329.199999999255,
+    "medianFrameMs": 16.699999999999818,
+    "p95FrameMs": 33.40000000000009,
+    "requests": 32,
+    "transferBytes": 1748836,
+    "paints": [
+      {
+        "name": "first-paint",
+        "ms": 3276
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 3400
+      }
+    ],
+    "errors": []
+  },
+  {
+    "url": "https://myportfolio-src.vercel.app/",
+    "readyMs": 1734.3999999985099,
+    "firstUsableMenuMs": 1728.4,
+    "ttfbMs": 215.59999999776483,
+    "domContentLoadedMs": 379.79999999701977,
+    "medianFrameMs": 16.700000000000045,
+    "p95FrameMs": 33.39999999999998,
+    "requests": 30,
+    "transferBytes": 1748836,
+    "paints": [
+      {
+        "name": "first-paint",
+        "ms": 348
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 448
+      }
+    ],
+    "errors": []
+  }
+]
