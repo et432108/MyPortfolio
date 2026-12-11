@@ -6,15 +6,25 @@ export class NativeFlightPlayer {
   this.ctx = this.canvas.getContext('2d', {alpha:true,desynchronized:true});
   this.cache = new Map(); this.generation = 0; this.current = null;
   this.cacheBudget = (navigator.deviceMemory && navigator.deviceMemory<=2 ? 96 : navigator.deviceMemory>=8 ? 448 : 384)*1024*1024;
-  this.manifest = fetch('assets/native/flights/manifest.json').then(r => {
-   if (!r.ok) throw Error('Animation manifest unavailable');
-   return r.json();
-  });
+  this.manifest=this.fetchManifest();
+  this.preparationGeneration=0;this.preparingImages=new Set();
   // Startup owns preparation so the menu cannot become interactive early.
   this.decodeScale=this.cacheBudget<128*1024*1024?.45:this.cacheBudget<400*1024*1024?.9:1;
   this.landingImages=new Map();
  }
+ fetchManifest(){
+  this.manifestController?.abort();this.manifestController=new AbortController();
+  const task=fetch('assets/native/flights/manifest.json',{signal:this.manifestController.signal}).then(r=>{if(!r.ok)throw Error('Animation manifest unavailable');return r.json();});
+  task.catch(()=>{});return task;
+ }
+ cancelPreparation(){
+  this.preparationGeneration++;
+  for(const [id,entry]of this.cache){if(!entry.value){entry.controller.abort();this.cache.delete(id);}}
+  for(const image of this.preparingImages)image.src='';this.preparingImages.clear();
+  this.manifestController?.abort();this.manifest=null;
+ }
  async load(id, {prefetch=false}={}) {
+  this.manifest??=this.fetchManifest();
   if (this.cache.has(id)) {
    const entry = this.cache.get(id);
    if(!prefetch)entry.prefetch=false;
@@ -94,15 +104,18 @@ export class NativeFlightPlayer {
   return this.cache.get(id).ready;
  }
  async prepareAll(onProgress=()=>{},reduced=false){
-  const manifest=await this.manifest.catch(()=>{
-   this.manifest=fetch('assets/native/flights/manifest.json').then(r=>{if(!r.ok)throw Error('Animation manifest unavailable');return r.json();});return this.manifest;
+  const preparation=++this.preparationGeneration;
+  this.manifest??=this.fetchManifest();
+  const manifest=await this.manifest.catch(error=>{
+   if(preparation!==this.preparationGeneration)throw error;
+   this.manifest=this.fetchManifest();return this.manifest;
   }),clips=reduced?[]:manifest.clips;
   const urls=[...new Set([...manifest.clips.map(c=>c.artLayout.src),'assets/native/menu-atlas-3.png','assets/native/menu-atlas-5.png','assets/native/menu-atlas-7.png'])];
-  let completed=0;const tasks=[...clips.map(c=>async()=>{await this.load(c.id);}),...urls.map(url=>async()=>{if(this.landingImages.has(url))return;const img=new Image();img.src=url;await img.decode();this.landingImages.set(url,img);})];
+  let completed=0;const tasks=[...clips.map(c=>async()=>{await this.load(c.id);}),...urls.map(url=>async()=>{if(this.landingImages.has(url))return;const img=new Image();this.preparingImages.add(img);img.src=url;try{await img.decode();if(preparation===this.preparationGeneration)this.landingImages.set(url,img);}finally{this.preparingImages.delete(img);}})];
   const total=tasks.length;
-  const worker=async()=>{while(tasks.length&&!this.destroyed){const task=tasks.shift();await task();onProgress(++completed/total);}};
+  const worker=async()=>{while(tasks.length&&!this.destroyed&&preparation===this.preparationGeneration){const task=tasks.shift();await task();if(preparation===this.preparationGeneration)onProgress(++completed/total);}};
   await Promise.all([worker(),worker()]);
-  if(this.destroyed)throw Error('Player closed');
+  if(this.destroyed||preparation!==this.preparationGeneration)throw Error('Preparation cancelled');
   if(!reduced&&clips.some(c=>!this.cache.get(c.id)?.value))throw Error('Animations were not retained');
  }
  warmMenu(){
@@ -143,7 +156,7 @@ export class NativeFlightPlayer {
   }
  }
  destroy(){
-  this.destroyed=true;clearTimeout(this.warmTimer);this.cancel();
+  this.destroyed=true;this.cancelPreparation();clearTimeout(this.warmTimer);this.cancel();
   for(const entry of this.cache.values()){
    entry.controller.abort();
    if(entry.value){for(const image of entry.value.images)image.close();entry.value.images.terminal.close();}

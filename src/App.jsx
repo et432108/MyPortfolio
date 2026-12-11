@@ -28,7 +28,7 @@ function panelIndex(view) {
 
 export function App() {
   const [boot,setBoot]=useState({state:'loading',progress:0});
-  const bootAttempt=useRef(0);
+  const bootAttempt=useRef(0),bootTimer=useRef(null);
   const [selected, setSelected] = useState(0);
   const [view, setView] = useState(null);
   const [reduced, setReduced] = useState(savedMotion);
@@ -43,14 +43,20 @@ export function App() {
     setBoot({state:'ready',progress:1});
     if(location.hash)openRoute();else motion.current.enter();
   }
+  function continueWithoutMotion(){
+    bootAttempt.current++;clearTimeout(bootTimer.current);
+    motion.current.flight.cancelPreparation();motion.current.setReduced(true,false);
+    setReduced(true);revealPortfolio();
+  }
   async function preparePortfolio(){
     const attempt=++bootAttempt.current;
-    setBoot({state:'loading',progress:0});
+    clearTimeout(bootTimer.current);setBoot({state:'loading',progress:0});
     try{
-      await motion.current.flight.prepareAll(progress=>{if(attempt===bootAttempt.current)setBoot({state:'loading',progress});},initialReduced.current);
-      if(attempt===bootAttempt.current)revealPortfolio();
+      const deadline=new Promise((_,reject)=>{bootTimer.current=setTimeout(()=>reject(Error('Preparation timed out')),15000);});
+      await Promise.race([motion.current.flight.prepareAll(progress=>{if(attempt===bootAttempt.current)setBoot({state:'loading',progress});},initialReduced.current),deadline]);
+      if(attempt===bootAttempt.current){clearTimeout(bootTimer.current);revealPortfolio();}
     }catch{
-      if(attempt===bootAttempt.current){bootAttempt.current++;setBoot({state:'error',progress:0});}
+      if(attempt===bootAttempt.current){bootAttempt.current++;clearTimeout(bootTimer.current);motion.current.flight.cancelPreparation();setBoot({state:'error',progress:0});}
     }
   }
   function sound(name) {
@@ -172,7 +178,7 @@ export function App() {
     document.getElementById('boot-splash')?.remove();
     preparePortfolio();
     return () => {
-      bootAttempt.current++;generation.current++;
+      bootAttempt.current++;clearTimeout(bootTimer.current);generation.current++;
       removeEventListener('resize',resizeStage);
       for (const audio of Object.values(sounds.current)) audio.pause();
       delete window.portfolioScene;
@@ -221,8 +227,9 @@ export function App() {
       <p>{boot.state==='error'?'Couldn’t load the animations.':'Loading…'}</p>
       {boot.state==='loading'?<progress value={boot.progress} max="1" aria-label="Preparing portfolio"/>:<div>
         <button onClick={preparePortfolio}>Retry</button>
-        <button onClick={()=>{bootAttempt.current++;motion.current.setReduced(true,false);setReduced(true);revealPortfolio();}}>Continue without motion</button>
+        
       </div>}
+      <button onClick={continueWithoutMotion}>Continue without motion</button>
     </div>}
     <svg width="0" height="0" aria-hidden="true"><defs><filter id="red-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" /></filter></defs></svg>
     <a className="skip-link" href="#commands" onClick={e => { e.preventDefault(); buttons.current[selection.current]?.focus(); }}>Skip to navigation</a>

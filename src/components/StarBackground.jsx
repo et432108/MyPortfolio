@@ -74,7 +74,7 @@ export const StarBackground = memo(function StarBackground() {
     }
     function tick(time){
       if(disposed)return;
-      const paused=document.hidden||document.body.classList.contains('motion-paused');
+      const paused=document.hidden||document.body.classList.contains('boot-loading')||document.body.classList.contains('motion-paused');
       if(!paused){
         phase+=previous?Math.min(time-previous,100):0;
         if(time-last>=15){paint(time);last=time;}
