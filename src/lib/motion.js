@@ -33,10 +33,10 @@ export class MenuMotion{
   this.commandsIn(0);this.run($('.menu-heading'),[{translate:'90px -20px',opacity:0},{translate:'0 0',opacity:1}],{duration:180});
  }
  canHover(){return performance.now()>(this.menuUntil||0);}
- commandsIn(delay=0){this.flight.warmMenu();this.menuUntil=performance.now()+delay+340;$('#commands').inert=true;this.after(delay+340,()=>{$('#commands').inert=false;});document.querySelectorAll('.command').forEach((b,i)=>this.run(b,[{translate:'-200px 30px',opacity:0},{translate:'8px -2px',opacity:1,offset:.78},{translate:'0 0',opacity:1}],{duration:230,delay:delay+i*22,fill:'backwards'}));this.run($('.command-mark'),[{translate:'0 120px',opacity:0},{translate:'0 0',opacity:1}],{duration:250,delay:delay+65,fill:'backwards'});}
+ commandsIn(delay=0){this.flight.warmMenu();this.menuUntil=performance.now()+delay+340;$('#commands').inert=false;document.querySelectorAll('.command').forEach((b,i)=>this.run(b,[{translate:'-200px 30px',opacity:0},{translate:'8px -2px',opacity:1,offset:.78},{translate:'0 0',opacity:1}],{duration:230,delay:delay+i*22,fill:'backwards'}));this.run($('.command-mark'),[{translate:'0 120px',opacity:0},{translate:'0 0',opacity:1}],{duration:250,delay:delay+65,fill:'backwards'});}
  select(i){
   if(this.reduced||document.body.classList.contains('section-open'))return;
-  this.flight.prefetch(SECTION_FLIGHTS[i]);const b=document.querySelectorAll('.command')[i];if(b)this.run(b,[{translate:'0 0'},{translate:'-13px -2px',offset:.3},{translate:'4px 1px',offset:.65},{translate:'0 0'}],{duration:230});
+  this.flight.prefetch(SECTION_FLIGHTS[i]);
   this.run($('.section-counter'),[{translate:'9px 0',opacity:.25},{translate:'-3px 0',opacity:1,offset:.6},{translate:'0 0',opacity:1}],{duration:180});
  }
  async section(i,plate,animate=true){
@@ -44,7 +44,7 @@ export class MenuMotion{
   if(animate&&!this.reduced&&this.nativeFaceVerified){
    // Give cold selections an immediate visual response while frames prepare.
    if(!this.flight.cache.get(id)?.value)this.wipe();
-   await this.flight.load(id).catch(()=>null);if(sequence!==this.sequence)return false;
+   await this.flight.prepare(id).catch(()=>null);if(sequence!==this.sequence)return false;
   }
   document.body.classList.add('section-open');document.body.dataset.section=i;this.art.src='assets/native/'+plate;
   if(!animate||this.reduced||!this.nativeFaceVerified)return true;return this.flight.play(id);

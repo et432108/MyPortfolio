@@ -10,7 +10,7 @@ export class NativeFlightPlayer {
    if (!r.ok) throw Error('Animation manifest unavailable');
    return r.json();
   });
-  this.load(0).catch(() => {});
+  this.load(0).catch(() => {});this.prepareFirstSelections();
  }
  async load(id, {prefetch=false}={}) {
   if (this.cache.has(id)) {
@@ -19,6 +19,7 @@ export class NativeFlightPlayer {
    this.cache.delete(id); this.cache.set(id,entry); this.trim(id); return entry.promise;
   }
   const entry={controller:new AbortController(),prefetch,bytes:0,value:null};
+  entry.ready=new Promise((resolve,reject)=>{entry.start=resolve;entry.fail=reject;});entry.ready.catch(()=>{});
   this.cache.set(id,entry);
   const job = (async () => {
    const manifest = await this.manifest;
@@ -41,14 +42,19 @@ export class NativeFlightPlayer {
     if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
     return bitmap;
    };
+   // Landing art must download alongside the pack, not after it.
+   const landing=decode(clip.artLayout.src,{resizeWidth:Math.round(clip.artLayout.width),resizeHeight:Math.round(clip.artLayout.height),resizeQuality:'high'});
+   landing.catch(()=>{});
    // Fetch the selected frames together, avoiding a network round trip per frame.
    const pack=source.pack;
    const packed=pack&&pack.indices.length===indices.length&&pack.indices.every((v,i)=>v===indices[i]);
    let payload=null;
    if(packed){
-    const response=await fetch(pack.url,{signal:entry.controller.signal});
-    if(!response.ok)throw Error(`Animation pack unavailable: ${response.status}`);
-    payload=await response.blob();
+    try{
+     const response=await fetch(pack.url,{signal:entry.controller.signal});
+     if(!response.ok)throw Error(`Animation pack unavailable: ${response.status}`);
+     payload=await response.blob();
+    }catch(error){entry.controller.abort();await landing.then(b=>b.close(),()=>{});throw error;}
    }
    const worker = async () => {
     while (next < images.length) {
@@ -60,25 +66,38 @@ export class NativeFlightPlayer {
       if(entry.controller.signal.aborted){bitmap.close();entry.controller.signal.throwIfAborted();}
       images[index]=bitmap;
      }else images[index] = await decode(clip.frames[index]);
+     if(images[0]&&images[1]&&images[2])entry.start({clip,images});
     }
    };
    const prepareLanding=async()=>{
     // Resize the landing once, while loading. Avoid resampling a 3K/4K PNG
     // synchronously at the start and end of every short flight.
-    images.terminal=await decode(clip.artLayout.src,{resizeWidth:Math.round(clip.artLayout.width),resizeHeight:Math.round(clip.artLayout.height),resizeQuality:'high'});
+    images.terminal=await landing;
    };
    const jobs=[...Array.from({length:3},worker),prepareLanding()];
    try{await Promise.all(jobs);}
    catch(error){
-    entry.controller.abort();await Promise.allSettled(jobs);
+    images.failed=true;entry.controller.abort();await Promise.allSettled(jobs);
     for(const image of images)image?.close();images.terminal?.close();throw error;
    }
    entry.bytes=[...images,images.terminal].reduce((sum,image)=>sum+image.width*image.height*4,0);
-   entry.value={clip,images};this.trim(id);return entry.value;
+   entry.value={clip,images};entry.start(entry.value);this.trim(id);return entry.value;
   })();
   entry.promise=job;
   try { return await job; }
-  catch (error) { if (this.cache.get(id) === entry) this.cache.delete(id); throw error; }
+  catch (error) { entry.fail(error);if (this.cache.get(id) === entry) this.cache.delete(id); throw error; }
+ }
+ async prepare(id){
+  this.load(id).catch(()=>{});
+  return this.cache.get(id).ready;
+ }
+ async prepareFirstSelections(){
+  if(this.destroyed||navigator.connection?.saveData||document.body.classList.contains('motion-paused')||this.cacheBudget<400*1024*1024)return;
+  const ids=[20,5,30,10,35,41];
+  // Two decoders prepare entrances during the opening animation, within the
+  // desktop cache budget. Input can promote any pending clip immediately.
+  const worker=async()=>{while(ids.length&&!this.destroyed){const id=ids.shift();await this.load(id,{prefetch:true}).catch(()=>{});}};
+  await Promise.all([worker(),worker()]);
  }
  warmMenu(){
   if(this.warming||this.destroyed||navigator.connection?.saveData)return;
@@ -138,8 +157,8 @@ export class NativeFlightPlayer {
   // Canvas and DOM share the same image-content rectangle at every viewport.
   const width = parseFloat(style.width), height = parseFloat(style.height);
   const imageScale = style.objectFit === 'contain'
-   ? Math.min(width/art.naturalWidth,height/art.naturalHeight) : width/art.naturalWidth;
-  const scale = art.naturalWidth*imageScale/clip.artLayout.width;
+   ? Math.min(width/clip.artLayout.width,height/clip.artLayout.height) : width/clip.artLayout.width;
+  const scale = imageScale;
   const raster=Math.min(1,960/frame.clientWidth);
   const w=Math.round(frame.clientWidth*raster),h=Math.round(frame.clientHeight*raster);
   if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
@@ -151,11 +170,12 @@ export class NativeFlightPlayer {
   const nativeDuration = clip.nativeDuration*1000;
   let index=0;
   while(index+1<images.length&&elapsed>=(clip.frameTimes[index]+clip.frameTimes[index+1])/2)index++;
+  while(index>0&&!images[index])index--;
   const ctx=this.ctx;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.setTransform(base.scale,0,0,base.scale,base.dx,base.dy);
-  if(elapsed>=nativeDuration){
+  if(elapsed>=nativeDuration&&images.terminal){
    const l=clip.artLayout;ctx.drawImage(images.terminal,l.left,l.top,l.width,l.height);
   }else{
    const r=clip.frameRects[index];ctx.drawImage(images[index],r[0],r[1]);
@@ -170,7 +190,7 @@ export class NativeFlightPlayer {
    if (generation === this.generation) $('#load-status').textContent = 'Loading animation…';
   },160);
   let loaded;
-  try { [loaded] = await Promise.all([this.load(id),art.complete && art.naturalWidth ? Promise.resolve() : new Promise((resolve,reject) => { art.addEventListener("load",resolve,{once:true}); art.addEventListener("error",reject,{once:true}); })]); }
+  try { loaded=await this.prepare(id); }
   catch (error) {
    clearTimeout(status);
    if (generation === this.generation) {
@@ -187,6 +207,7 @@ export class NativeFlightPlayer {
    this.pending = resolve;
    const tick = () => {
     if (generation !== this.generation) { resolve(false); return; }
+    if(images.failed){this.cancel();resolve(false);return;}
     // A queued RAF timestamp can predate synchronous landing-image preparation.
     // Anchor and sample the clock at the actual draw so startup work cannot
     // make two adjacent draws skip tens of milliseconds of the native clip.
@@ -198,7 +219,7 @@ export class NativeFlightPlayer {
      viewportWidth=innerWidth;viewportHeight=innerHeight;base=this.layout(clip,art);
     }
     this.draw(clip,images,art,elapsed,base);
-    if (elapsed < clip.duration*1000) this.raf = requestAnimationFrame(tick);
+    if (elapsed < clip.duration*1000||!images.terminal||!art.complete||!art.naturalWidth) this.raf = requestAnimationFrame(tick);
     else {
      this.after = clip.id; this.current = null; this.pending = null;this.activeId=null;
      document.body.classList.remove('native-flight');
