@@ -6,11 +6,13 @@ function Lettering({ label }) {
   const letters = [...label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()];
   return letters.map((letter, index) => {
     if(letter===' ')return <span className="glyph-space" key={index} style={{width:22,flex:'none'}}/>;
-    const glyph = glyphMap[letter];
+    // Complete the new labels from the same cutout atlas, without a system-font fallback.
+    if(letter==='H')return <span className="glyph ink-h" key={index}><Lettering label="I"/><Lettering label="I"/><i/></span>;
+    const glyph = glyphMap[letter==='W'?'M':letter==='G'?'C':letter];
     if (!glyph) return <span className="fallback-letter" key={index}>{letter}</span>;
     const [x,y,w,h,atlas=5] = glyph;
     const sy = 59/h, sx = atlas===7 ? .52 : letter==='X' ? .36 : .55;
-    return <span className="glyph" key={index} style={{
+    return <span className={`glyph${letter==='W'?' ink-w':letter==='G'?' ink-g':''}`} key={index} style={{
       width:w*sx, height:h*sy, backgroundImage:`url(assets/native/menu-atlas-${atlas}.png)`,
       backgroundSize:`${1536*sx}px ${(atlas===5?768:1536)*sy}px`,
       backgroundPosition:`${-x*sx}px ${-y*sy}px`,

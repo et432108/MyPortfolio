@@ -41,10 +41,8 @@ export function App() {
   function choosePlaylist(id){setActivePlaylist(id);setMusicExpanded(true);sound('open');}
   useEffect(()=>{
     if(boot.state!=='ready'||activePlaylist)return;
-    // Start the master collection after the first visitor interaction, not on page load.
-    function startBackgroundMusic(){setActivePlaylist(current=>current??'all');}
-    document.addEventListener('click',startBackgroundMusic,{once:true});
-    return()=>document.removeEventListener('click',startBackgroundMusic);
+    // Request the master queue at launch; the player handles browser autoplay blocking.
+    setActivePlaylist('all');
   },[boot.state,activePlaylist]);
   const initialReduced = useRef(reduced);
   const motion = useRef(null), buttons = useRef([]), dialog = useRef(null), closeButton = useRef(null);

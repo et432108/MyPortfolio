@@ -24,6 +24,12 @@ export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
   const [state,setState]=useState('idle'),[playing,setPlaying]=useState(false),[current,setCurrent]=useState(null),[volume,setVolume]=useState(35),[attempt,setAttempt]=useState(0);
   const volumeRef=useRef(volume);volumeRef.current=volume;
   const group=playlistGroups.find(g=>g.id===active);
+  useEffect(()=>{
+    if(state!=='blocked')return;
+    const start=()=>player.current?.playVideo();
+    document.addEventListener('click',start,{once:true});
+    return()=>document.removeEventListener('click',start);
+  },[state]);
   function loadQueue(value){
     const tracks=latest.current,key=tracks.map(t=>t.id).join(',');
     if(!tracks.length){loaded.current='';setPlaying(false);setCurrent(null);setState('idle');value.stopVideo();return;}
@@ -85,6 +91,7 @@ export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
   if(!active||!available)return null;
   return <aside ref={dock} className={`music-dock youtube-dock ${expanded?'is-expanded':'is-minimized'}`} aria-label="Persistent music player">
     <div className="music-bar"><button className="music-expand" aria-expanded={expanded} aria-controls="music-details" onClick={()=>onExpanded(!expanded)}><span aria-hidden="true">♪</span><span>PHANTOM FREQUENCIES<small>{current?.title||group?.title}</small></span><span aria-hidden="true">{expanded?'−':'+'}</span></button>
+      <label className="music-volume">Volume<input aria-label="Music volume" type="range" min="0" max="100" value={volume} onChange={e=>{const value=Number(e.target.value);setVolume(value);player.current?.setVolume(value);}}/></label>
       {!!queue.length&&<button className="music-play" disabled={!player.current} onClick={toggle} aria-label={playing?'Pause music':'Play music'}>{playing?'Ⅱ':'▶'}</button>}</div>
     {/* YouTube video remains visible even in compact mode; never an audio-only hidden embed. */}
     <div ref={host} className="youtube-host" hidden={!queue.length}/>
@@ -94,7 +101,7 @@ export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
     {!queue.length&&<p className="music-message" role="status">No official soundtrack upload confirmed for this title yet.</p>}
     <div id="music-details" className="music-details" inert={!expanded} aria-hidden={!expanded}>
       <label className="music-select">Collection<select value={active} onChange={e=>onSelect(e.target.value)}>{playlistGroups.map(g=><option key={g.id} value={g.id}>{g.title}</option>)}</select></label>
-      <div className="youtube-controls"><button disabled={!player.current||queue.length<2} onClick={()=>{setState('ready');player.current.previousVideo();}}>Previous</button><button disabled={!player.current||queue.length<2} onClick={()=>{setState('ready');player.current.nextVideo();}}>Next</button><label>Volume<input type="range" min="0" max="100" value={volume} onChange={e=>{const value=Number(e.target.value);setVolume(value);player.current?.setVolume(value);}}/></label></div>
+      <div className="youtube-controls"><button disabled={!player.current||queue.length<2} onClick={()=>{setState('ready');player.current.previousVideo();}}>Previous</button><button disabled={!player.current||queue.length<2} onClick={()=>{setState('ready');player.current.nextVideo();}}>Next</button></div>
       {!!queue.length&&<ol className="youtube-tracks">{queue.map((track,index)=><li key={track.id}><button aria-current={current?.id===track.id?'true':undefined} disabled={!player.current} onClick={()=>{setCurrent(track);setState('ready');player.current.playVideoAt(index);}}>{track.title}<small>{track.artist}</small></button></li>)}</ol>}
     </div>
     {!!queue.length&&<a className="spotify-fallback" href={youtubeURL(current?.id||queue[0].id)} target="_blank" rel="noopener noreferrer">Open in YouTube ↗</a>}

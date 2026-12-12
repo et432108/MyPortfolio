@@ -19,6 +19,16 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
  await page.goto(`http://127.0.0.1:${server.address().port}`);await page.waitForFunction(()=>!document.body.classList.contains('boot-loading'));
  await page.screenshot({path:`${out}/home-${viewport.width}.png`});
  assert.equal(await page.locator('.command').count(),9);
+ const originalStyle=await page.locator('.command').nth(5).evaluate(button=>({height:getComputedStyle(button).height,backing:getComputedStyle(button,'::before').backgroundImage,glyphZoom:getComputedStyle(button.querySelector('.glyphs')).zoom}));
+ for(const index of [6,7,8]){
+  const newStyle=await page.locator('.command').nth(index).evaluate(button=>({height:getComputedStyle(button).height,backing:getComputedStyle(button,'::before').backgroundImage,glyphZoom:getComputedStyle(button.querySelector('.glyphs')).zoom}));
+  assert.deepEqual(newStyle,originalStyle,'New commands must inherit original geometry and lettering treatment');
+ }
+ assert.equal(await page.locator('.collection-command .fallback-letter').count(),0);
+ if(viewport.width===1280){
+  await page.getByRole('button',{name:'Contact',exact:true}).focus();await page.screenshot({path:`${out}/compare-original-selected.png`});
+  await page.getByRole('button',{name:'Soundtrack',exact:true}).focus();await page.screenshot({path:`${out}/compare-new-selected.png`});
+ }
  for(const name of ['Profile','Projects','Experience','Skills','Résumé','Contact','Soundtrack','Watchlist','Game Log']){
   await page.getByRole('button',{name,exact:true}).click();await page.getByRole('heading',{name,exact:true,level:1}).waitFor();
   const placement=await page.evaluate(()=>{

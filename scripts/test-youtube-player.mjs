@@ -20,7 +20,7 @@ try {
  if(!real)await p.addInitScript(installYouTubeFixture);
  await p.goto('http://127.0.0.1:'+server.address().port);
  await p.waitForFunction(()=>!document.body.classList.contains('boot-loading'));
- assert.equal(await p.locator('.youtube-host iframe').count(),0);
+ await p.locator('.youtube-host iframe').waitFor({timeout:20000});
  await p.getByRole('button',{name:'Profile',exact:true}).click();
  await p.locator('.youtube-host iframe').waitFor({timeout:20000});
  if(real){
@@ -29,6 +29,8 @@ try {
   console.log(JSON.stringify({live:true,status:await p.locator('.music-dock').innerText(),frames:p.frames().map(f=>f.url())}));
  }else{
   await p.getByRole('button',{name:'Pause music',exact:true}).waitFor();
+  assert.equal(await p.evaluate(()=>window.__music.loop),true);
+  assert.equal(await p.getByRole('slider',{name:'Music volume'}).isVisible(),true);
   const frame=await p.locator('.youtube-host iframe').elementHandle();
   assert((await frame.boundingBox()).height>=200);
   await p.getByRole('button',{name:'Close section',exact:true}).click();
@@ -51,6 +53,6 @@ try {
   await p.getByText('No official soundtrack upload confirmed for this title yet.',{exact:true}).waitFor();
   assert.equal(await p.evaluate(()=>window.__music.stopped),true);
   assert.equal(await p.evaluate(()=>window.__music.created),1);
-  console.log('PASS: lazy start, persistent iframe, no route restart, recap selection, queue switching, volume, blocked autoplay, empty collection.');
+  console.log('PASS: launch queue, looping, visible volume slider, persistent iframe, no route restart, recap selection, queue switching, blocked autoplay, empty collection.');
  }
 }finally{await browser.close();server.close();}
