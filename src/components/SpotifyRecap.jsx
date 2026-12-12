@@ -12,11 +12,47 @@ function SpotifyList({title,items}){
 export function SpotifyRecap(){
   return ownerSetup()?<SpotifyOwnerSetup/>:<PublicSpotifyRecap/>;
 }
+function useTracker(key,interval){
+  const [result,setResult]=useState(null);
+  useEffect(()=>{
+    let alive=true,timer,controller;
+    async function update(){
+      clearTimeout(timer);
+      controller?.abort();
+      if(document.hidden)return;
+      const request=controller=new AbortController();
+      try{
+        const response=await fetch('/api/spotify?range='+key,{signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});
+        const data=response.ok?await response.json():null;
+        if(alive&&!request.signal.aborted)setResult(data?.available?{key,...data}:null);
+      }catch{if(alive&&!request.signal.aborted)setResult(null);}
+      finally{if(alive&&!request.signal.aborted)timer=setTimeout(update,interval);}
+    }
+    update();document.addEventListener('visibilitychange',update);
+    return()=>{alive=false;controller?.abort();clearTimeout(timer);document.removeEventListener('visibilitychange',update);};
+  },[key,interval]);
+  return result?.key===key?result:null;
+}
 function PublicSpotifyRecap(){
-  const [range,setRange]=useState('medium_term');
-  const data=showcase.ranges[range];
-  return <section className="spotify-recap" aria-label="Ethan’s Spotify recap"><p className="eyebrow">ETHAN’S SPOTIFY / LISTENING RECAP</p><h2>Ethan, on repeat.</h2><p>My top tracks and artists, in a Wrapped-inspired snapshot.</p>
-    {data?<><div className="filters" role="group" aria-label="Listening time range">{[['short_term','4 weeks'],['medium_term','6 months'],['long_term','About 1 year']].map(([value,label])=><button className="filter" key={value} aria-pressed={range===value} onClick={()=>setRange(value)}>{label}</button>)}</div><div className="spotify-recap-grid"><SpotifyList title="Top 5 tracks" items={data.tracks}/><SpotifyList title="Top 5 artists" items={data.artists}/></div><small>Snapshot updated {new Date(showcase.generatedAt).toLocaleDateString('en-US')}. Based on Spotify affinity rankings, not play counts or official annual Wrapped.</small></>:<p className="muted">My listening recap is being prepared. Explore my soundtrack collection below in the meantime.</p>}
+  const [range,setRange]=useState('medium_term'),[slide,setSlide]=useState(0);
+  const start=useRef(null),now=useTracker('now',30000),ranking=useTracker(range,3600000);
+  const data=ranking||showcase.ranges[range];
+  const track=now?.track,featured=track||data?.tracks[0];
+  const move=step=>setSlide(n=>(n+step+3)%3);
+  return <section className="spotify-recap listening-story" aria-label="Ethan’s Spotify recap">
+    <p className="eyebrow">ETHAN’S SPOTIFY / ON REPEAT</p>
+    <div className="filters" role="group" aria-label="Listening time range">{[['short_term','4 weeks'],['medium_term','6 months'],['long_term','About 1 year']].map(([value,label])=><button className="filter" key={value} aria-pressed={range===value} onClick={()=>setRange(value)}>{label}</button>)}</div>
+    <div className="story-nav"><button aria-label="Previous listening card" onClick={()=>move(-1)}>←</button>
+      {['Highlight','Tracks','Artists'].map((label,i)=><button key={label} aria-pressed={slide===i} onClick={()=>setSlide(i)}>{label}</button>)}
+      <button aria-label="Next listening card" onClick={()=>move(1)}>→</button></div>
+    <div className="story-page" data-page={slide} key={slide} aria-live="polite"
+      onTouchStart={e=>start.current=e.touches[0]}
+      onTouchEnd={e=>{if(!start.current)return;const end=e.changedTouches[0],dx=end.clientX-start.current.clientX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.current.clientY))move(dx<0?1:-1);start.current=null;}}>
+      {slide===0?<><p className="story-label">{track?'● NOW PLAYING':now?'NOT PLAYING · TOP TRACK':'TOP TRACK'}</p>
+      {featured?<><h2>{featured.name}</h2><p>{featured.artists.map(a=>a.name).join(', ')}</p><a href={featured.external_urls.spotify} target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></>:<h2>No tracks yet</h2>}</>:
+      <SpotifyList title={slide===1?'Top 5 tracks':'Top 5 artists'} items={(slide===1?data?.tracks:data?.artists)||[]}/>}
+    </div>
+    <small>{slide===0&&track?'Playback checked '+new Date(now.checkedAt).toLocaleTimeString():(ranking?'Rankings refreshed ':'Saved rankings · ')+new Date(ranking?.checkedAt||showcase.generatedAt).toLocaleDateString('en-US')}</small>
   </section>;
 }
 function SpotifyOwnerSetup(){
@@ -27,16 +63,6 @@ function SpotifyOwnerSetup(){
   useEffect(()=>{if(connected)refresh(range);},[connected,range]);
   async function connect(event){event.preventDefault();setError('');try{await connectSpotify(spotifyClientId);}catch(e){setError(e.message);}}
   function disconnect(){version.current++;disconnectSpotify();setConnected(false);setData(null);setLoading(false);setError('');}
-  async function exportRecap(){
-    const request=++version.current;setLoading(true);setError('');
-    try{
-      const clean=item=>({id:item.id,name:item.name,external_urls:{spotify:item.external_urls?.spotify||''},...(item.artists?{artists:item.artists.map(a=>({name:a.name}))}:{})});
-      const ranges={};for(const value of ['short_term','medium_term','long_term']){const result=await spotifyTop(value);ranges[value]={tracks:result.tracks.map(clean),artists:result.artists.map(clean)};}
-      if(request!==version.current)return;
-      const file=JSON.stringify({version:1,generatedAt:new Date().toISOString(),ranges},null,2);
-      const url=URL.createObjectURL(new Blob([file],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='ethan-spotify-recap.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    }catch(e){if(request===version.current)setError(e.message);}finally{if(request===version.current)setLoading(false);}
-  }
   return <section className="spotify-recap" aria-label="Spotify listening recap">
     <p className="eyebrow">OWNER SETUP / SPOTIFY</p><h2>Your music, wrapped.</h2>
     <p>A Wrapped-inspired look at your top artists and tracks, straight from Spotify.</p>
@@ -45,9 +71,10 @@ function SpotifyOwnerSetup(){
       <details><summary>Connection help</summary><p>Sign in only on Spotify’s own website. Your account must be allowed by this personal app.</p><p>App owner: the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Spotify dashboard</a> must include this exact Redirect URI: <code>{spotifyRedirect()}</code>.</p></details></form>:<><label className="recap-range">Time range<select aria-label="Time range" value={range} onChange={e=>setRange(e.target.value)}><option value="short_term">Last 4 weeks</option><option value="medium_term">Last 6 months</option><option value="long_term">About 1 year</option></select></label><div className="recap-actions"><button onClick={()=>refresh()} disabled={loading}>Refresh recap</button><button onClick={disconnect}>Disconnect</button></div></>}
     {loading&&<p role="status">Loading your Spotify recap…</p>}{error&&<p role="alert">{error}</p>}
     {data&&<div className="spotify-recap-grid"><SpotifyList title="Top 5 tracks" items={data.tracks}/><SpotifyList title="Top 5 artists" items={data.artists}/></div>}
-    {connected&&<button className="action" disabled={loading} onClick={exportRecap}>Download recap for publishing</button>}
-    <p className="muted">Download your verified recap and send the JSON file to update the public showcase. The export contains track/artist names and Spotify links, never account tokens. Visitors never need to connect.</p>
+
+    <p className="muted">This setup view previews your connected account. The public page displays the imported recap without asking visitors to sign in.</p>
     <button className="detail-back" onClick={()=>{disconnectSpotify();sessionStorage.removeItem('phantom-owner-setup');location.replace(location.origin+'/#soundtrack');}}>Exit setup → Public music page</button>
     <small>Your connection and listening data stay in this browser session; they are not published to other visitors. Disconnect or reload to clear the session. <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener noreferrer">Manage Spotify permissions ↗</a></small>
   </section>;
 }
+

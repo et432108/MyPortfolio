@@ -6,15 +6,13 @@ import { SectionContent } from './components/Sections.jsx';
 import { sections } from './sections.js';
 import { projects } from './lib/data.js';
 import { SECTION_FLIGHTS } from './lib/motion.js';
-import { YouTubePlayer } from './components/YouTubePlayer.jsx';
 
 function savedMotion() {
   try { return localStorage.getItem('portfolio-motion')==='off'; }
   catch { return false; }
 }
 function resizeStage() {
-  const reserve = Number.parseFloat(document.documentElement.style.getPropertyValue('--music-reserve'))||0;
-  const availableHeight = Math.max(180,innerHeight-reserve);
+  const availableHeight = innerHeight;
   const scale = Math.min(innerWidth/1280, availableHeight/720);
   const style = document.documentElement.style;
   style.setProperty('--game-scale',scale);
@@ -37,13 +35,6 @@ export function App() {
   const [view, setView] = useState(null);
   const [reduced, setReduced] = useState(savedMotion);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [activePlaylist,setActivePlaylist]=useState(null),[musicExpanded,setMusicExpanded]=useState(false);
-  function choosePlaylist(id){setActivePlaylist(id);setMusicExpanded(true);sound('open');}
-  useEffect(()=>{
-    if(boot.state!=='ready'||activePlaylist)return;
-    // Request the master queue at launch; the player handles browser autoplay blocking.
-    setActivePlaylist('all');
-  },[boot.state,activePlaylist]);
   const initialReduced = useRef(reduced);
   const motion = useRef(null), buttons = useRef([]), dialog = useRef(null), closeButton = useRef(null);
   const lastFocused = useRef(null), selection = useRef(0), generation = useRef(0), opening = useRef(false);
@@ -278,8 +269,7 @@ export function App() {
         if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) closePanel();
       }}>
       <div className="panel-top"><span id="panel-index">{panelIndex(view)}</span><button id="close-panel" ref={closeButton} aria-label="Close section" onClick={closePanel}>Back <kbd>Esc</kbd></button></div>
-      <div id="panel-content"><SectionContent view={view} onProject={openProject} onProjects={() => openSection(1,{ animate:false })} reduced={reduced} onReduced={changeReduced} onPlaylist={choosePlaylist} activePlaylist={activePlaylist}/></div>
+      <div id="panel-content"><SectionContent view={view} onProject={openProject} onProjects={() => openSection(1,{ animate:false })} reduced={reduced} onReduced={changeReduced}/></div>
     </dialog>
-    <YouTubePlayer active={activePlaylist} expanded={musicExpanded} onExpanded={setMusicExpanded} onSelect={choosePlaylist} available={boot.state==='ready'}/>
   </>;
 }

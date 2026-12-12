@@ -15,7 +15,7 @@ export const games = [
 ];
 export const categories = ['ALL TRACKS','ANIME','GAMING','PERSONA'];
 export const playlistGroups = [
-  {id:'all',title:'Phantom Frequencies',category:'ALL TRACKS',description:'The complete collection.'},
+  {id:'all',title:'All',category:'ALL TRACKS',description:'The complete collection.'},
   ...anime.map(item=>({...item,category:'ANIME'})),
   ...games.map(item=>({...item,category:item.id==='persona'?'PERSONA':'GAMING'})),
   {id:'destiny',title:'Destiny 2',category:'GAMING',description:'Original soundtrack and expansion scores.'},

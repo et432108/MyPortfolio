@@ -22,3 +22,10 @@ The user-supplied access-key-like value was not saved or used. Only the explicit
 - [Personal access tiers](https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers): owner requires Premium; other users require allowlisting within Spotify’s limits. No visitor authorization is needed for this static showcase.
 
 Tests: `npm run test:spotify-account` uses synthetic responses to verify login state, PKCE, export, disconnect and no public login. Real account authorization/data cannot be claimed until Ethan completes it.
+
+## Current local update
+The owner export has now been imported. The recap download button and embedded YouTube player have been removed locally, per request. The export steps above describe the completed one-time import; the current setup screen no longer offers a download. Publication is on hold. A continuously updating Spotify tracker is only a proposed alternative and would need server-side refresh credentials, not visitor login.
+
+## Local automatic tracker
+Run node scripts/tracker-setup.mjs and npm start in separate terminals. Add http://127.0.0.1:4382/callback to the Spotify application, then open http://127.0.0.1:4382/ and connect. Open http://127.0.0.1:4173/#soundtrack to see the cards. Local setup stores the refresh credential in ignored .tool-cache/spotify-tracker-token. Keep this private. The previous browser-only owner setup does not configure the tracker. The public UI uses the imported rankings whenever tracking is unavailable.
+The Vercel function uses a server-only SPOTIFY_REFRESH_TOKEN. Rotated tokens persist on the local server only, and stay in memory on hosted instances. Configure shared durable private storage for token rotation before unattended hosting. Spotify may require reauthorization after 180 days or revocation. No hosting changes made.

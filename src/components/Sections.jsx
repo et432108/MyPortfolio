@@ -55,7 +55,7 @@ export function Presentation({ reduced, onReduced }) {
   return <><Title>Presentation</Title><div className="asset-note"><p>The P5 presentation uses original character illustrations, bitmap lettering, and sounds extracted from this PC’s Steam installation.</p><p>Joker’s movements use the Steam model and skeletal clips, rendered offline into frames. Profile uses clip 45 with the original head and neck transforms, followed by the original Stats illustration. Camera framing, retiming, interpolation, and the handoff are custom adaptations. The Canvas player decodes frames before playback; React manages the interface.</p><p>Persona characters and game artwork © ATLUS / SEGA. Portfolio content © Ethan Pacheco.</p></div><label className="motion-toggle"><input type="checkbox" id="reduce-motion" checked={reduced} onChange={e => onReduced(e.target.checked)} /> Reduce motion</label><p className="muted">Sound stays optional. Quick View provides the same project content without navigating the animated menu.</p></>;
 }
 
-export function SectionContent({ view, onProject, onProjects, reduced, onReduced, onPlaylist, activePlaylist }) {
+export function SectionContent({ view, onProject, onProjects, reduced, onReduced }) {
   if (!view) return null;
   if (view.kind==='project') return <ProjectDetail id={view.id} onBack={onProjects} />;
   if (view.kind==='quick') return <QuickView onProject={onProject} />;
@@ -67,8 +67,8 @@ export function SectionContent({ view, onProject, onProjects, reduced, onReduced
     case 3: return <Skills />;
     case 4: return <Resume />;
     case 5: return <Contact />;
-    case 6: return <Soundtrack onPlaylist={onPlaylist} active={activePlaylist} />;
-    case 7: return <TopFive key={view.category} initialCategory={view.category} onPlaylist={onPlaylist} />;
+    case 6: return <Soundtrack />;
+    case 7: return <TopFive key={view.category} initialCategory={view.category} />;
     default: return null;
   }
 }

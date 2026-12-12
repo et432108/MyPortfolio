@@ -1,6 +1,5 @@
 // Optional Playwright regression check; no browser dependency is shipped to visitors.
 import {fileURLToPath} from 'node:url';
-import {installYouTubeFixture} from './youtube-fixture.mjs';
 const repo=fileURLToPath(new URL('../',import.meta.url));
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import http from 'node:http';import path from 'node:path';import {createRequire} from 'node:module';
@@ -13,7 +12,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-gpu','--use-angle=d3d11']});
 try {
  const origin='http://127.0.0.1:'+server.address().port;
- const p=await browser.newPage({acceptDownloads:true});await p.addInitScript(installYouTubeFixture);await p.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
+ const p=await browser.newPage({acceptDownloads:true});await p.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
  await p.goto(origin+'/#soundtrack');await p.getByRole('region',{name:'Ethan’s Spotify recap'}).waitFor();assert.equal(await p.getByRole('button',{name:'Connect my Spotify →'}).count(),0);
  await p.goto(origin+'/?spotify-setup=1#soundtrack');await p.getByRole('button',{name:'Connect my Spotify →'}).waitFor();
  let auth;
@@ -28,8 +27,7 @@ try {
  assert.equal(await p.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}).includes('TEST_ONLY_TOKEN')),false);
  assert.equal(await p.evaluate(()=>sessionStorage.getItem('phantom-spotify-pkce')),null);
  await p.getByLabel('Time range',{exact:true}).selectOption('short_term');await p.locator('.spotify-top-list li').first().waitFor();assert((await p.locator('.spotify-top-list li').first().textContent()).includes('Fixture track'));
- const downloadTask=p.waitForEvent('download');await p.getByRole('button',{name:'Download recap for publishing'}).click();const download=await downloadTask;
- const file=path.join(out,'fixture-spotify-recap.json');await download.saveAs(file);const exported=fs.readFileSync(file,'utf8');assert(!exported.includes('TEST_ONLY_TOKEN'));assert.deepEqual(Object.keys(JSON.parse(exported).ranges),['short_term','medium_term','long_term']);
+ assert.equal(await p.getByRole('button',{name:/download recap/i}).count(),0);
  await p.getByRole('button',{name:'Disconnect',exact:true}).click();await p.getByRole('button',{name:'Connect my Spotify →'}).waitFor();assert.equal(await p.getByText('Fixture track',{exact:true}).count(),0);
  await p.goto(origin+'/?code=untrusted-code&state=invalid');await p.getByRole('alert').waitFor();assert.equal(exchange,1);
  console.log('PASS: PKCE challenge, minimum scope, callback validation, query cleanup, real-response rendering fixture, range selection, memory-only token, disconnect, rejected invalid state.');

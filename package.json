@@ -9,7 +9,6 @@
     "dev": "node scripts/build.mjs --watch",
     "lint": "node scripts/check.mjs",
     "test:browser": "node scripts/test-collections.mjs",
-    "test:youtube": "node scripts/test-youtube-player.mjs",
     "test:spotify-account": "node scripts/test-spotify-account.mjs",
     "spotify:setup": "node scripts/spotify-setup.mjs"
   },

@@ -1,6 +1,5 @@
 // Optional Playwright regression check; no browser dependency is shipped to visitors.
 import {fileURLToPath} from 'node:url';
-import {installYouTubeFixture} from './youtube-fixture.mjs';
 const repo=fileURLToPath(new URL('../',import.meta.url));
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import http from 'node:http';import path from 'node:path';import {createRequire} from 'node:module';
@@ -14,7 +13,6 @@ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePa
 const result=[];
 try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width:360,height:640}]){
  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.addInitScript(installYouTubeFixture);
  await page.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
  await page.goto(`http://127.0.0.1:${server.address().port}`);await page.waitForFunction(()=>!document.body.classList.contains('boot-loading'));
  await page.screenshot({path:`${out}/home-${viewport.width}.png`});
@@ -31,34 +29,25 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
  }
  for(const name of ['Profile','Projects','Experience','Skills','Résumé','Contact','Soundtrack','My Top 5']){
   await page.getByRole('button',{name,exact:true}).click();await page.getByRole('heading',{name,exact:true,level:1}).waitFor();
-  const placement=await page.evaluate(()=>{
-   const stage=document.querySelector('#game-frame').getBoundingClientRect(),dock=document.querySelector('.music-dock').getBoundingClientRect();
-   return {stageBottom:stage.bottom,dockTop:dock.top,center:(dock.left+dock.right)/2,screen:innerWidth};
-  });
-  assert(placement.stageBottom<=placement.dockTop,`Music overlaps the stage: ${name}`);
-  assert(Math.abs(placement.center-placement.screen/2)<2,'Music player is not centered');
+  assert.equal(await page.locator('.music-dock,iframe').count(),0,'No embedded music player should occupy the screen');
   if(name==='My Top 5'){
    assert.equal(await page.locator('.collection-card').count(),5);
    await page.getByRole('button',{name:'Top 5 Gaming',exact:true}).click();assert.equal(await page.locator('.collection-card').count(),5);assert.equal(await page.locator('.collection-copy h2').first().textContent(),'League of Legends');
    await page.getByRole('button',{name:'Top 5 Anime',exact:true}).click();assert.equal(await page.locator('.collection-copy h2').first().textContent(),"JoJo's Bizarre Adventure");
    await page.locator('.collection-art img').first().evaluate(img=>img.decode());
    await page.screenshot({path:`${out}/${name.replaceAll(' ','-')}-${viewport.width}.png`});
-   await page.getByRole('button',{name:'Music playlist →',exact:true}).first().click();
-   await page.getByRole('complementary',{name:'Persistent music player'}).waitFor();
-   assert.equal(await page.locator('.music-dock').evaluate(e=>e.closest('[inert]')),null);
-   await page.locator('.music-expand').click();
+   assert.equal(await page.locator('.collection-actions button').count(),0);
   }
   if(name==='Soundtrack'){
+   await page.getByRole('button',{name:'Tracks',exact:true}).click();
+   assert.equal(await page.getByRole('button',{name:/download recap/i}).count(),0);
+   for(const label of ['4 weeks','About 1 year','6 months']){await page.getByRole('button',{name:label,exact:true}).click();assert.equal(await page.locator('.spotify-top-list li').count(),5);}
    await page.screenshot({path:`${out}/Soundtrack-${viewport.width}.png`});
-   await page.getByText('Explore the soundtrack collection',{exact:true}).click();await page.getByRole('region',{name:'Wrapped-style collection recap'}).waitFor();
-   await page.getByRole('button',{name:'Next recap card'}).click();
-   assert.equal(await page.locator('.collection-recap h2').textContent(),"JoJo's Bizarre Adventure");
-   await page.getByRole('button',{name:'ANIME',exact:true}).click();assert.equal(await page.locator('.soundtrack-row').count(),5);
-   await page.getByRole('button',{name:'GAMING',exact:true}).click();assert.equal(await page.locator('.soundtrack-row').count(),6);
-   await page.getByRole('button',{name:'PERSONA',exact:true}).click();assert.equal(await page.locator('.soundtrack-row').count(),1);
+   assert.equal(await page.locator('#panel-content .eyebrow').first().textContent(),'All');
+   assert.equal(await page.locator('a[href*="youtu"],.soundtrack-list,iframe').count(),0);
   }
   await page.getByRole('button',{name:'Close section',exact:true}).click();
  }
  await page.evaluate(()=>location.hash='watchlist');await page.getByRole('heading',{name:'My Top 5',exact:true}).waitFor();await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('dialog').open);
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);assert.deepEqual(errors,[]);result.push({viewport,allEightRoutes:true,filters:true,playlistButtons:true,hashAndEscape:true,errors});await page.close();
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);assert.deepEqual(errors,[]);result.push({viewport,allEightRoutes:true,filters:true,youtubeRemoved:true,hashAndEscape:true,errors});await page.close();
 }console.log(JSON.stringify(result,null,2));fs.writeFileSync(`${out}/qa.json`,JSON.stringify(result,null,2));}finally{await browser.close();server.close();}

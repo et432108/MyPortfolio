@@ -1,5 +1,318 @@
 {
   "version": 1,
-  "generatedAt": null,
-  "ranges": {}
+  "generatedAt": "2026-12-12T10:56:27.280Z",
+  "ranges": {
+    "short_term": {
+      "tracks": [
+        {
+          "id": "3QfpOyHrXIma6x7Im5n0MF",
+          "name": "VOGUE (feat. Tame Impala & FKA Twigs)",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/3QfpOyHrXIma6x7Im5n0MF"
+          },
+          "artists": [
+            {
+              "name": "Don Toliver"
+            },
+            {
+              "name": "Tame Impala"
+            },
+            {
+              "name": "FKA twigs"
+            }
+          ]
+        },
+        {
+          "id": "1MH9aXI1L3NewjNZo9Um5P",
+          "name": "War Hero",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/1MH9aXI1L3NewjNZo9Um5P"
+          },
+          "artists": [
+            {
+              "name": "Don Toliver"
+            }
+          ]
+        },
+        {
+          "id": "2SFuA60QAy7kRg7nQ9v6bL",
+          "name": "Bow",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2SFuA60QAy7kRg7nQ9v6bL"
+          },
+          "artists": [
+            {
+              "name": "Fob Huncho"
+            }
+          ]
+        },
+        {
+          "id": "1QAijTw2C8j81b49i1uekQ",
+          "name": "Spit It Out",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/1QAijTw2C8j81b49i1uekQ"
+          },
+          "artists": [
+            {
+              "name": "Slipknot"
+            }
+          ]
+        },
+        {
+          "id": "2R2NZJZ5P52UOEp2IhlrzX",
+          "name": "Ultrasound",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2R2NZJZ5P52UOEp2IhlrzX"
+          },
+          "artists": [
+            {
+              "name": "Arcando"
+            },
+            {
+              "name": "Pirapus"
+            }
+          ]
+        }
+      ],
+      "artists": [
+        {
+          "id": "4Gso3d4CscCijv0lmajZWs",
+          "name": "Don Toliver",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
+          }
+        },
+        {
+          "id": "5K4W6rqBFWDnAN6FQUkS6x",
+          "name": "Kanye West",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"
+          }
+        },
+        {
+          "id": "3fMbdgg4jU18AjLCKBhRSm",
+          "name": "Michael Jackson",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm"
+          }
+        },
+        {
+          "id": "78rUTD7y6Cy67W1RVzYs7t",
+          "name": "PinkPantheress",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/78rUTD7y6Cy67W1RVzYs7t"
+          }
+        },
+        {
+          "id": "05fG473iIaoy82BF1aGhL8",
+          "name": "Slipknot",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/05fG473iIaoy82BF1aGhL8"
+          }
+        }
+      ]
+    },
+    "medium_term": {
+      "tracks": [
+        {
+          "id": "7aYGCP34Xo6XujY7Ix1DxB",
+          "name": "Girl Like Me",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/7aYGCP34Xo6XujY7Ix1DxB"
+          },
+          "artists": [
+            {
+              "name": "PinkPantheress"
+            }
+          ]
+        },
+        {
+          "id": "68AjTiqnRPRADwvXAwzDpp",
+          "name": "NORTH POLE",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/68AjTiqnRPRADwvXAwzDpp"
+          },
+          "artists": [
+            {
+              "name": "Boohavinn"
+            }
+          ]
+        },
+        {
+          "id": "2PqZ43k7AvqzbLqCaofx4U",
+          "name": "KELLY CHANELLY",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2PqZ43k7AvqzbLqCaofx4U"
+          },
+          "artists": [
+            {
+              "name": "Zukenee"
+            }
+          ]
+        },
+        {
+          "id": "6pJSulm9EBmsYGnp3uaEFl",
+          "name": "Leave Me Alone - 2012 Remaster",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/6pJSulm9EBmsYGnp3uaEFl"
+          },
+          "artists": [
+            {
+              "name": "Michael Jackson"
+            }
+          ]
+        },
+        {
+          "id": "2hBJgz4Ye9MkkmBbaDTTKx",
+          "name": "Another Part of Me - 2012 Remaster",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2hBJgz4Ye9MkkmBbaDTTKx"
+          },
+          "artists": [
+            {
+              "name": "Michael Jackson"
+            }
+          ]
+        }
+      ],
+      "artists": [
+        {
+          "id": "3fMbdgg4jU18AjLCKBhRSm",
+          "name": "Michael Jackson",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm"
+          }
+        },
+        {
+          "id": "5K4W6rqBFWDnAN6FQUkS6x",
+          "name": "Kanye West",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"
+          }
+        },
+        {
+          "id": "3qiHUAX7zY4Qnjx8TNUzVx",
+          "name": "Yeat",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/3qiHUAX7zY4Qnjx8TNUzVx"
+          }
+        },
+        {
+          "id": "3FFfAZsrsx8ot1m6H5vzQc",
+          "name": "Zukenee",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/3FFfAZsrsx8ot1m6H5vzQc"
+          }
+        },
+        {
+          "id": "4Gso3d4CscCijv0lmajZWs",
+          "name": "Don Toliver",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/4Gso3d4CscCijv0lmajZWs"
+          }
+        }
+      ]
+    },
+    "long_term": {
+      "tracks": [
+        {
+          "id": "2NumN4ZhSOff680vGhRu03",
+          "name": "Holding",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2NumN4ZhSOff680vGhRu03"
+          },
+          "artists": [
+            {
+              "name": "slayr"
+            }
+          ]
+        },
+        {
+          "id": "5waTXjl4V7YBw1Bo4CsjlM",
+          "name": "Circus Circus Free$tyle",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/5waTXjl4V7YBw1Bo4CsjlM"
+          },
+          "artists": [
+            {
+              "name": "Baby Keem"
+            }
+          ]
+        },
+        {
+          "id": "5puCmcFp4HW4k5xIyAt3rG",
+          "name": "能動的三分間",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/5puCmcFp4HW4k5xIyAt3rG"
+          },
+          "artists": [
+            {
+              "name": "UNCHAIN"
+            }
+          ]
+        },
+        {
+          "id": "4eNnMvUrSu2TRpySjVC0Pv",
+          "name": "Superbeast",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/4eNnMvUrSu2TRpySjVC0Pv"
+          },
+          "artists": [
+            {
+              "name": "Rob Zombie"
+            }
+          ]
+        },
+        {
+          "id": "2qrxKk3y85UpaNcI07LPn9",
+          "name": "Scum Of The Earth",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/track/2qrxKk3y85UpaNcI07LPn9"
+          },
+          "artists": [
+            {
+              "name": "Rob Zombie"
+            }
+          ]
+        }
+      ],
+      "artists": [
+        {
+          "id": "5K4W6rqBFWDnAN6FQUkS6x",
+          "name": "Kanye West",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/5K4W6rqBFWDnAN6FQUkS6x"
+          }
+        },
+        {
+          "id": "3fMbdgg4jU18AjLCKBhRSm",
+          "name": "Michael Jackson",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/3fMbdgg4jU18AjLCKBhRSm"
+          }
+        },
+        {
+          "id": "699OTQXzgjhIYAHMy9RyPD",
+          "name": "Playboi Carti",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD"
+          }
+        },
+        {
+          "id": "2YZyLoL8N0Wb9xBt1NhZWg",
+          "name": "Kendrick Lamar",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/2YZyLoL8N0Wb9xBt1NhZWg"
+          }
+        },
+        {
+          "id": "1Mxqyy3pSjf8kZZL4QVxS0",
+          "name": "Frank Sinatra",
+          "external_urls": {
+            "spotify": "https://open.spotify.com/artist/1Mxqyy3pSjf8kZZL4QVxS0"
+          }
+        }
+      ]
+    }
+  }
 }
