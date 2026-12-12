@@ -13,11 +13,14 @@ function savedMotion() {
   catch { return false; }
 }
 function resizeStage() {
-  const scale = Math.min(innerWidth/1280, innerHeight/720);
+  const reserve = Number.parseFloat(document.documentElement.style.getPropertyValue('--music-reserve'))||0;
+  const availableHeight = Math.max(180,innerHeight-reserve);
+  const scale = Math.min(innerWidth/1280, availableHeight/720);
   const style = document.documentElement.style;
   style.setProperty('--game-scale',scale);
   style.setProperty('--stage-left',`${(innerWidth-1280*scale)/2}px`);
-  style.setProperty('--stage-top',`${(innerHeight-720*scale)/2}px`);
+  style.setProperty('--stage-top',`${(availableHeight-720*scale)/2}px`);
+  style.setProperty('--stage-area-height',`${availableHeight}px`);
 }
 function panelIndex(view) {
   if (!view) return '';

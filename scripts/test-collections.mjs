@@ -21,6 +21,12 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
  assert.equal(await page.locator('.command').count(),9);
  for(const name of ['Profile','Projects','Experience','Skills','Résumé','Contact','Soundtrack','Watchlist','Game Log']){
   await page.getByRole('button',{name,exact:true}).click();await page.getByRole('heading',{name,exact:true,level:1}).waitFor();
+  const placement=await page.evaluate(()=>{
+   const stage=document.querySelector('#game-frame').getBoundingClientRect(),dock=document.querySelector('.music-dock').getBoundingClientRect();
+   return {stageBottom:stage.bottom,dockTop:dock.top,center:(dock.left+dock.right)/2,screen:innerWidth};
+  });
+  assert(placement.stageBottom<=placement.dockTop,`Music overlaps the stage: ${name}`);
+  assert(Math.abs(placement.center-placement.screen/2)<2,'Music player is not centered');
   if(['Watchlist','Game Log'].includes(name)){
    assert.equal(await page.locator('.collection-card').count(),5);
    await page.locator('.collection-art img').first().evaluate(img=>img.decode());
@@ -31,6 +37,7 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
    await page.locator('.music-expand').click();
   }
   if(name==='Soundtrack'){
+   await page.screenshot({path:`${out}/Soundtrack-${viewport.width}.png`});
    await page.getByRole('region',{name:'Wrapped-style collection recap'}).waitFor();
    await page.getByRole('button',{name:'Next recap card'}).click();
    assert.equal(await page.locator('.collection-recap h2').textContent(),"JoJo's Bizarre Adventure");

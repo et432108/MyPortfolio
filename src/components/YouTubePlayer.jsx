@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {playlistGroups} from '../lib/collections.js';
 import {tracksFor,youtubeTracks,youtubeURL} from '../lib/youtube-catalog.js';
 
@@ -17,6 +17,7 @@ function youtubeAPI(){
 }
 
 export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
+  const dock=useRef(null);
   const host=useRef(null),instanceRef=useRef(null),player=useRef(null),alive=useRef(true),connecting=useRef(false),generation=useRef(0),timer=useRef(null),loaded=useRef('');
   const queue=tracksFor(active),queueKey=queue.map(t=>t.id).join(',');
   const latest=useRef(queue);latest.current=queue;
@@ -35,6 +36,17 @@ export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
     document.body.classList.toggle('music-expanded',!!active&&available&&expanded);
     return()=>{document.body.classList.remove('music-active','music-expanded');};
   },[active,available,expanded]);
+  useLayoutEffect(()=>{
+    if(!active||!available)return;
+    function reserveSpace(){
+      const height=Math.ceil(dock.current.getBoundingClientRect().height)+24;
+      document.documentElement.style.setProperty('--music-reserve',`${height}px`);
+      window.dispatchEvent(new Event('resize'));
+    }
+    reserveSpace();
+    const observer=new ResizeObserver(reserveSpace);observer.observe(dock.current);
+    return()=>{observer.disconnect();document.documentElement.style.removeProperty('--music-reserve');window.dispatchEvent(new Event('resize'));};
+  },[active,available]);
   useEffect(()=>{
     if(player.current){loadQueue(player.current);return;}
     if(!queueKey||!available||connecting.current)return;
@@ -71,7 +83,7 @@ export function YouTubePlayer({active,expanded,onExpanded,onSelect,available}){
   function retry(){generation.current++;clearTimeout(timer.current);instanceRef.current?.destroy();instanceRef.current=null;player.current=null;connecting.current=false;loaded.current='';setAttempt(n=>n+1);}
   function toggle(){if(!player.current)return;if(playing)player.current.pauseVideo();else player.current.playVideo();}
   if(!active||!available)return null;
-  return <aside className={`music-dock youtube-dock ${expanded?'is-expanded':'is-minimized'}`} aria-label="Persistent music player">
+  return <aside ref={dock} className={`music-dock youtube-dock ${expanded?'is-expanded':'is-minimized'}`} aria-label="Persistent music player">
     <div className="music-bar"><button className="music-expand" aria-expanded={expanded} aria-controls="music-details" onClick={()=>onExpanded(!expanded)}><span aria-hidden="true">♪</span><span>PHANTOM FREQUENCIES<small>{current?.title||group?.title}</small></span><span aria-hidden="true">{expanded?'−':'+'}</span></button>
       {!!queue.length&&<button className="music-play" disabled={!player.current} onClick={toggle} aria-label={playing?'Pause music':'Play music'}>{playing?'Ⅱ':'▶'}</button>}</div>
     {/* YouTube video remains visible even in compact mode; never an audio-only hidden embed. */}

@@ -59,3 +59,46 @@
 .collection-recap h2{font:900 italic clamp(25px,5vw,38px)/1.1 Georgia,serif;margin:12px 0;overflow-wrap:anywhere}.recap-label{font-size:11px;font-weight:900;letter-spacing:1px}.collection-recap small{display:block;font-size:11px;line-height:1.5;margin-top:18px;color:#eee}.recap-actions{display:flex;flex-wrap:wrap;gap:8px}.recap-actions button{min-height:44px;padding:10px;background:#fff;color:#111;font-weight:900}.recap-actions button:hover{background:#4eeddf}
 @media(max-width:760px){body.music-active #game-frame{overflow-y:auto;height:calc(100svh - 330px)}body.music-active #menu{min-height:640px}.music-active.music-expanded #game-frame{height:calc(100svh - 490px)}}
 @media(max-width:760px){body.music-active footer{top:650px;bottom:auto;pointer-events:none}body.music-active footer a,body.music-active footer button{pointer-events:auto}}
+/* Keep the visible player in its own centered band, outside the animation stage. */
+body .music-dock.youtube-dock{left:50%;right:auto;bottom:12px;transform:translateX(-50%)}
+@media(min-width:761px){
+ body.music-active #game-frame{top:calc(var(--stage-area-height,100svh)/2)}
+ body .youtube-dock.is-expanded{width:740px;display:grid;grid-template-columns:360px 1fr}
+ .youtube-dock.is-expanded .music-bar{grid-column:1/-1}
+ .youtube-dock.is-expanded .youtube-host{grid-column:1;grid-row:2}
+ .youtube-dock.is-expanded .music-details{grid-column:2;grid-row:2;max-height:203px}
+ .youtube-dock.is-expanded .music-message{grid-column:1/-1}
+ .youtube-dock.is-expanded .spotify-fallback{grid-column:1/-1}
+}
+@media(max-width:760px){
+ body.music-active #game-frame,body.music-active.music-expanded #game-frame{height:var(--stage-area-height)}
+ body.music-active #content-dialog,body.music-active.music-expanded #content-dialog{top:12px;max-height:calc(var(--stage-area-height) - 24px)}
+}
+/* Extend the original central menu stack; no separate left-hand collection menu. */
+@media(min-width:761px){
+ #commands{top:135px;left:350px}
+ .command:nth-child(7){left:65px;top:330px;--tilt:-5deg}
+ .command:nth-child(8){left:90px;top:385px;--tilt:3deg}
+ .command:nth-child(9){left:115px;top:440px;--tilt:-3deg}
+ .collection-command .glyphs{zoom:.7}
+ body:not(.section-open) .command-mark{display:none}
+}
+@media(max-width:760px){
+ #game-frame{overflow-y:auto}#menu,body.music-active #menu{min-height:760px}
+ .command:nth-child(7){left:35px;top:330px;--tilt:-5deg}
+ .command:nth-child(8){left:55px;top:385px;--tilt:3deg}
+ .command:nth-child(9){left:75px;top:440px;--tilt:-3deg}
+ .collection-command .glyphs{zoom:.58}
+ #menu-caption{top:700px}.command-mark{display:none}
+ body.music-active footer,footer{top:740px;bottom:auto;pointer-events:none}
+ footer a,footer button{pointer-events:auto}
+}
+/* A horizontal desktop player leaves more height for Joker and the menu. */
+@media(min-width:761px){
+ body .youtube-dock,body .youtube-dock.is-expanded{width:740px;display:grid;grid-template-columns:1fr 360px;grid-template-rows:56px minmax(107px,auto) 40px}
+ .youtube-dock .music-bar,.youtube-dock.is-expanded .music-bar{grid-column:1;grid-row:1}
+ .youtube-dock .youtube-host,.youtube-dock.is-expanded .youtube-host{grid-column:2;grid-row:1/4}
+ .youtube-dock .music-details,.youtube-dock.is-expanded .music-details{grid-column:1;grid-row:2;max-height:107px}
+ .youtube-dock .spotify-fallback,.youtube-dock.is-expanded .spotify-fallback{grid-column:1;grid-row:3}
+ .youtube-dock .music-message,.youtube-dock.is-expanded .music-message{grid-column:1/-1;grid-row:4}
+}

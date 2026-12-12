@@ -101,3 +101,12 @@ Updated: 2026-12-12. Canonical repository: `MyPortfolio`. Production: https://ww
 ## Deployment authorization — December 12, 2026
 - User explicitly approved publishing the current implementation: “run on my site”. This supersedes the earlier deployment hold for the reviewed starter catalog, YouTube player and collection recap.
 - Remote main matches local base dec8ce6. Publishing via existing GitHub-to-Vercel production workflow, without co-author attribution. No credentials or local caches included.
+- Published commit d98ac9c to origin/main. Vercel reported SUCCESS: https://vercel.com/ethan-p1/myportfolio-src/Ht9XLbncaoC2qTD6ZVMpVZdyBk7E .
+- Verified https://www.ethanpacheco.dev/ in a real logged-out browser: 9 menu buttons; Soundtrack recap advances to JoJo; Watchlist and Game Log each show 5 cards; identical YouTube iframe survives navigation; Take Over reports playing; no page errors. Screenshot: workspace work/hosted-soundtrack.png. Checks used reduced-motion preference to isolate new interface/music behavior; not a new 60fps benchmark.
+
+## Centered menu and unobstructed character — December 12, 2026
+- User clarified that the buttons belong in the middle, not a separate side menu, and requested that music not block Joker. Reused existing animations as authorized.
+- Soundtrack, Watchlist and Game Log now continue the central command stack beneath Contact on desktop/mobile. Removed the separate left collection column. Mobile menu can scroll on shorter screens.
+- Music player is centered in a separate lower band. A ResizeObserver reserves its actual height; the entire desktop stage scales uniformly into remaining height, preserving character/animation/star coordinates. Desktop player uses a compact horizontal layout; mobile retains visible video and scrollable controls. Content panels retain their existing character-aware side positions following the user's clarification about buttons.
+- Tests PASS: all nine routes at 1280×720, 390×844 and 360×640, explicit stage/player non-overlap and player-centering assertions, recap/filters/hash/Escape; player lifecycle and persistence suite; original animations enabled across all nine routes at 1280×720. Screenshots of desktop menu, mobile menu and Soundtrack reviewed. No runtime errors.
+- Modified: src/App.jsx, src/components/YouTubePlayer.jsx, src/collections.css, scripts/test-collections.mjs and regenerated dist bundle/CSS. No new animation assets or dependencies.
