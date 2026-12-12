@@ -1,7 +1,7 @@
 import { NativeFlightPlayer } from './native-flights.js';
-export const SECTION_FLIGHTS=Object.freeze([20,5,30,10,41,35,35,30,5]);
+export const SECTION_FLIGHTS=Object.freeze([20,5,30,10,41,35,35,30]);
 // New content reuses complete existing compositions, including their star alignment.
-export const SECTION_SCENES=Object.freeze([0,1,2,3,4,5,5,2,1]);
+export const SECTION_SCENES=Object.freeze([0,1,2,3,4,5,5,2]);
 const $=s=>document.querySelector(s);
 const ease='cubic-bezier(.16,.86,.24,1)';
 export class MenuMotion{

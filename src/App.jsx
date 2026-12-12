@@ -92,7 +92,7 @@ export function App() {
   function routeTo(hash='') {
     history.replaceState(null, '', location.pathname+location.search+(hash ? `#${hash}` : ''));
   }
-  async function openSection(index, { animate=true }={}) {
+  async function openSection(index, { animate=true,category='anime' }={}) {
     const player = motion.current;
     if (!player) return;
     rememberFocus();
@@ -103,8 +103,8 @@ export function App() {
     // Content must never wait for a network-bound decorative animation.
     const ready=!!player.flight.cache.get(SECTION_FLIGHTS[index])?.value;
     if(!ready||!animate||player.reduced){
-      setView({ kind:'section', index });
-      routeTo(sections[index].slug);
+      setView({ kind:'section', index,category });
+      routeTo(sections[index].slug+(index===7?`/${category}`:''));
     }
     const completed = await player.section(index, sections[index].plate, animate);
     if (request!==generation.current) return;
@@ -112,8 +112,8 @@ export function App() {
     if (request!==generation.current) return;
     opening.current = false;
     if(ready&&animate&&!player.reduced){
-      setView({ kind:'section', index });
-      routeTo(sections[index].slug);
+      setView({ kind:'section', index,category });
+      routeTo(sections[index].slug+(index===7?`/${category}`:''));
     }
   }
   function openProject(id) {
@@ -172,6 +172,7 @@ export function App() {
     if (slug==='projects' && projects.some(p=>p.id===id)) return openProject(id);
     if (slug==='quick') return openUtility('quick');
     if (slug==='presentation') return openUtility('about');
+    if(['watchlist','game-log','top-five'].includes(slug))return openSection(7,{animate:false,category:slug==='game-log'||id==='gaming'?'gaming':'anime'});
     const index = sections.findIndex(s=>s.slug===slug);
     if (index>=0) return openSection(index,{ animate:false });
     goHome();

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { anime, games, categories, playlistGroups } from '../lib/collections.js';
 import { tracksFor, youtubeTracks } from '../lib/youtube-catalog.js';
+import {SpotifyRecap} from './SpotifyRecap.jsx';
 
 function CollectionRecap({onPlaylist}) {
   const [slide,setSlide]=useState(0);
@@ -17,9 +18,16 @@ function CollectionRecap({onPlaylist}) {
   </section>;
 }
 
+export function TopFive({initialCategory='anime',onPlaylist}){
+  const [category,setCategory]=useState(initialCategory);
+  function choose(value){setCategory(value);history.replaceState(null,'',location.pathname+location.search+'#top-five/'+value);}
+  return <><p className="eyebrow">PERSONAL FAVORITES</p><h1 id="panel-title">My Top 5</h1>
+    <div className="filters" role="group" aria-label="Top five category">{['anime','gaming'].map(value=><button className="filter" aria-pressed={category===value} key={value} onClick={()=>choose(value)}>Top 5 {value==='anime'?'Anime':'Gaming'}</button>)}</div>
+    <RankedCollection type={category==='anime'?'anime':'games'} onPlaylist={onPlaylist}/></>;
+}
 export function RankedCollection({type,onPlaylist}) {
   const watch=type==='anime',items=watch?anime:games;
-  return <><p className="eyebrow">{watch?'MY TOP 5 ANIME':'PERSONAL FAVORITES / TOP FIVE'}</p><h1 id="panel-title">{watch?'Watchlist':'Game Log'}</h1>
+  return <><h2 className="section-heading">{watch?'Top 5 Anime':'Top 5 Gaming'}</h2>
     <p className="lede">{watch?'My five favorite anime, ranked from #1 to #5.':'The games at the top of my list.'}</p>
     <ol className="ranked-collection">{items.map((item,index)=><li key={item.id} className="collection-card">
       <div className="collection-art"><img src={`assets/collections/${item.id}.webp`} alt={`${item.title} official artwork`} width="640" height="360" loading="lazy" decoding="async"/><span className="collection-rank" aria-label={`Rank ${index+1}`}>{String(index+1).padStart(2,'0')}</span></div>
@@ -35,7 +43,8 @@ export function Soundtrack({onPlaylist,active}) {
   const [category,setCategory]=useState('ALL TRACKS');
   const groups=playlistGroups.filter(group=>category==='ALL TRACKS'||group.category===category||(category==='GAMING'&&group.category==='PERSONA'));
   return <><p className="eyebrow">PHANTOM FREQUENCIES</p><h1 id="panel-title">Soundtrack</h1><p className="lede">Anime themes. Game scores. The sound of the Metaverse.</p>
-    <CollectionRecap onPlaylist={onPlaylist}/>
+    <SpotifyRecap/>
+    <details className="collection-recap-details"><summary>Explore the soundtrack collection</summary><CollectionRecap onPlaylist={onPlaylist}/></details>
     <div className="filters" role="group" aria-label="Music categories">{categories.map(name=><button key={name} className="filter" aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}</div>
     <div className="soundtrack-list">{groups.map(group=><button key={group.id} className="soundtrack-row" aria-pressed={active===group.id} onClick={()=>onPlaylist(group.id)}><span className="soundtrack-symbol" aria-hidden="true">♪</span><span><strong>{group.title}</strong><small>{tracksFor(group.id).length?`${tracksFor(group.id).length} official YouTube uploads`:'No official upload confirmed yet'}</small></span><span aria-hidden="true">↗</span></button>)}</div>
     <p className="muted">A starter selection of official soundtrack uploads, not the complete OST collections. Music stays in the YouTube player while you explore—no Spotify account required. If playback is blocked, press Play or open YouTube.</p>

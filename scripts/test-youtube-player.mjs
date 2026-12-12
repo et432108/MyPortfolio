@@ -37,7 +37,7 @@ try {
   await p.getByRole('button',{name:'Soundtrack',exact:true}).click();
   assert(await frame.evaluate(el=>el===document.querySelector('.youtube-host iframe')));
   assert.equal(await p.evaluate(()=>window.__music.loads),1);
-  await p.getByRole('button',{name:'Next recap card'}).click();
+  await p.getByText('Explore the soundtrack collection',{exact:true}).click();await p.getByRole('button',{name:'Next recap card'}).click();
   await p.getByRole('button',{name:'Play this collection →'}).click();
   await p.waitForFunction(()=>window.__music.loads===2);
   await p.locator('.music-select select').selectOption('all');

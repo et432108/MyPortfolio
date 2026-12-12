@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { profile, projects, skills, experience } from '../lib/data.js';
-import { RankedCollection, Soundtrack } from './Collections.jsx';
+import { TopFive, Soundtrack } from './Collections.jsx';
 
 function Title({ children, kicker='ETHAN PACHECO' }) {
   return <><p className="eyebrow">{kicker}</p><h1 id="panel-title">{children}</h1></>;
@@ -68,8 +68,7 @@ export function SectionContent({ view, onProject, onProjects, reduced, onReduced
     case 4: return <Resume />;
     case 5: return <Contact />;
     case 6: return <Soundtrack onPlaylist={onPlaylist} active={activePlaylist} />;
-    case 7: return <RankedCollection type="anime" onPlaylist={onPlaylist} />;
-    case 8: return <RankedCollection type="games" onPlaylist={onPlaylist} />;
+    case 7: return <TopFive key={view.category} initialCategory={view.category} onPlaylist={onPlaylist} />;
     default: return null;
   }
 }

@@ -6,6 +6,7 @@ function Lettering({ label }) {
   const letters = [...label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()];
   return letters.map((letter, index) => {
     if(letter===' ')return <span className="glyph-space" key={index} style={{width:22,flex:'none'}}/>;
+    if(letter==='5')return <svg className="glyph" key={index} width="44" height="59" viewBox="0 0 44 59"><path fill="white" d="M5 3 41 0 40 12 15 14 14 23Q43 17 43 39Q43 60 4 58L1 46Q30 53 30 39Q30 29 3 35Z"/></svg>;
     // Complete the new labels from the same cutout atlas, without a system-font fallback.
     if(letter==='H')return <span className="glyph ink-h" key={index}><Lettering label="I"/><Lettering label="I"/><i/></span>;
     const glyph = glyphMap[letter==='W'?'M':letter==='G'?'C':letter];
