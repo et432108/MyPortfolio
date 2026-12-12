@@ -1,0 +1,1291 @@
+{
+  "status": "Candidates only. Not Spotify-verified; never import automatically by title alone.",
+  "updated": "2026-12-11",
+  "tracks": [
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 1",
+      "title": "R★O★C★K★S",
+      "artist": "HOUND DOG",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 2",
+      "title": "Haruka Kanata",
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 3",
+      "title": "Kanashimi wo Yasashisa ni",
+      "artist": "little by little",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 4",
+      "title": "GO!!!",
+      "artist": "FLOW",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 5",
+      "title": "Seishun Kyousou Kyoku",
+      "artist": "Sambomaster",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 6",
+      "title": "No Boy, No Cry",
+      "artist": "STANCE PUNKS",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 7",
+      "title": "Namikaze Satellite (Discord Satellite)",
+      "artist": "Snowkel",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 8",
+      "title": "Re:member",
+      "artist": "FLOW",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "OPENING 9",
+      "title": "Yura Yura",
+      "artist": "Hearts Grow",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 1",
+      "title": "Wind",
+      "artist": "Akeboshi",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 2",
+      "title": "Harmonia",
+      "artist": "RYTHEM",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 3",
+      "title": "Viva☆Rock ~japanese side~",
+      "artist": "ORANGE RANGE",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 4",
+      "title": "ALIVE",
+      "artist": "Raico",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 5",
+      "title": "Ima made Nandomo",
+      "artist": "The Mass Missile",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 6",
+      "title": "Ryuusei (Meteor)",
+      "artist": "TiA",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 7",
+      "title": "Mountain A Go Go Two",
+      "artist": "Captain Straydum",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 8",
+      "title": "Hajimete Kimi to Shabetta",
+      "artist": "GaGaGa SP",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 9",
+      "title": "Nakushita Kotoba",
+      "artist": "No Regret Life",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 10",
+      "title": "Speed",
+      "artist": "Analogfish",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 11",
+      "title": "Soba ni Irukara",
+      "artist": "AMADORI",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 12",
+      "title": "Parade",
+      "artist": "CHABA",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 13",
+      "title": "Yellow moon",
+      "artist": "Akeboshi",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 14",
+      "title": "Pinocchio",
+      "artist": "ORESKABAND",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto",
+      "role": "ENDING 15",
+      "title": "Scenario",
+      "artist": "SABOTEN",
+      "source": "https://naruto-official.com/en/anime/naruto1",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 1",
+      "title": "Hero's Come Back!!",
+      "artist": "nobodyknows+",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 2",
+      "title": "distance",
+      "artist": "LONG SHOT PARTY",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 3",
+      "title": "Blue Bird",
+      "artist": "Ikimonogakari",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 4",
+      "title": "CLOSER",
+      "artist": "Joe Inoue",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 5",
+      "title": "Hotaru no Hikari",
+      "artist": "Ikimonogakari",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 6",
+      "title": "Sign",
+      "artist": "FLOW",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 7",
+      "title": "Toumei Datta Sekai",
+      "artist": "Motohiro Hata",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 8",
+      "title": "DIVER",
+      "artist": "NICO Touches the Walls",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 9",
+      "title": "Lovers",
+      "artist": "7!! (seven oops)",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 10",
+      "title": "newsong",
+      "artist": "tacica",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 11",
+      "title": "Totsugeki Rock (Assault Rock)",
+      "artist": "The Cro-Magnons",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 12",
+      "title": "Moshimo",
+      "artist": "DaisukE",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 13",
+      "title": "Niwaka Ame ni mo Makezu",
+      "artist": "NICO Touches the Walls",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 14",
+      "title": "Tsuki no Ookisa",
+      "artist": "Nogizaka46",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 15",
+      "title": "Guren",
+      "artist": "DOES",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 16",
+      "title": "Silhouette",
+      "artist": "ＫＡＮＡ－ＢＯＯＮ",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 17",
+      "title": "Kaze",
+      "artist": "Yamazaru",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 18",
+      "title": "ＬＩＮＥ",
+      "artist": "Sukima Switch",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 19",
+      "title": "Blood Circulator",
+      "artist": "ASIAN KUNG-FU GENERATION",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "OPENING 20",
+      "title": "Kara no Kokoro",
+      "artist": "Anly",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 1",
+      "title": "Shooting Star",
+      "artist": "Home Made Kazoku",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 2",
+      "title": "Michi ~ to you all",
+      "artist": "aluto",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 3",
+      "title": "Kimi Monogatari",
+      "artist": "little by little",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 4",
+      "title": "Mezamero! Yasei",
+      "artist": "MATCHY with QUESTION",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 5",
+      "title": "Sunao na Niji",
+      "artist": "surface",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 6",
+      "title": "Broken Youth",
+      "artist": "NICO Touches the Walls",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 7",
+      "title": "Long Kiss Good Bye",
+      "artist": "HALCALI",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 8",
+      "title": "Bacchikoi!!!",
+      "artist": "DEV PARADE",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 9",
+      "title": "Shinkokyu",
+      "artist": "SUPER BEAVER",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 10",
+      "title": "My ANSWER",
+      "artist": "SEAMO",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 11",
+      "title": "Omae Dattanda",
+      "artist": "Kishidan",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 12",
+      "title": "For You",
+      "artist": "AZU",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 13",
+      "title": "Jitensha (Bicycle)",
+      "artist": "ORESKABAND",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 14",
+      "title": "Utakata Hanabi",
+      "artist": "supercell",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 15",
+      "title": "You can do it!!",
+      "artist": "DOMINO",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 16",
+      "title": "Mayonaka no Orchestra",
+      "artist": "Aqua Timez",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 17",
+      "title": "FREEDOM",
+      "artist": "Home Made Kazoku",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 18",
+      "title": "Yokubo Wo Sakebe!!!!",
+      "artist": "OKAMOTO'S",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 19",
+      "title": "Place to Try",
+      "artist": "TOTALFAT",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 20",
+      "title": "By My Side",
+      "artist": "Hemenway",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 21",
+      "title": "Cascade",
+      "artist": "UNLIMITS",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 22",
+      "title": "Kono Koe Karashite feat. CHEHON",
+      "artist": "AISHA",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 23",
+      "title": "MOTHER",
+      "artist": "MUCC",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 24",
+      "title": "Sayonara Memory",
+      "artist": "7!!（seven oops）",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 25",
+      "title": "I Can Hear",
+      "artist": "DISH//",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 26",
+      "title": "Yume wo Daite ~ Hajimari no Crissroad ~",
+      "artist": "RAKE",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 27",
+      "title": "Black Night Town",
+      "artist": "Akihisa Kondo",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 28",
+      "title": "Niji (Rainbow)",
+      "artist": "Shinku Horou",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 29",
+      "title": "FLAME",
+      "artist": "DISH//",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 30",
+      "title": "Never Change feat.Lyu:Lyu",
+      "artist": "SHUN",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 31",
+      "title": "Damedameda",
+      "artist": "Shiori Tomita",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 32",
+      "title": "Spinning World",
+      "artist": "Diana Garnet",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 33",
+      "title": "Kotoba no Iranai Yakusoku",
+      "artist": "sana",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 34",
+      "title": "Niji no Sora",
+      "artist": "FLOW",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 35",
+      "title": "Trouble Maker",
+      "artist": "KANIKAPILA",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 36",
+      "title": "Sonna Kimi, Konna Boku",
+      "artist": "Thinking Dogs",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 37",
+      "title": "Ao no Lullaby (Blue Lullaby)",
+      "artist": "Kuroneko Chelsea",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 38",
+      "title": "Pino To Ameri",
+      "artist": "Huwie Ishizaki",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 39",
+      "title": "Tabidachi no Uta",
+      "artist": "Ayumikurikamaki",
+      "source": "https://naruto-official.com/en/anime/naruto2",
+      "status": "unverified"
+    },
+    {
+      "group": "naruto",
+      "series": "Naruto: Shippuden",
+      "role": "ENDING 40",
+      "title": "Zetsu Zetsu",
+      "artist": "Swimy",
+      "source": "https://naruto.fandom.com/wiki/Music",
+      "status": "unverified",
+      "note": "Official English Naruto page currently omits this final ending; supplemental reference required."
+    },
+    {
+      "group": "fma",
+      "role": "OP1",
+      "title": "again",
+      "artist": "YUI",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "OP2",
+      "title": "Hologram",
+      "artist": "NICO Touches the Walls",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "OP3",
+      "title": "Golden Time Lover",
+      "artist": "Sukima Switch",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "OP4",
+      "title": "Period",
+      "artist": "CHEMISTRY",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "OP5 / final ED",
+      "title": "Rain",
+      "artist": "SID",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "ED1",
+      "title": "Uso",
+      "artist": "SID",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "ED2",
+      "title": "LET IT OUT",
+      "artist": "Miho Fukuhara",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "ED3",
+      "title": "Tsunaida Te",
+      "artist": "Lil’B",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "ED4",
+      "title": "Shunkan Sentimental",
+      "artist": "SCANDAL",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "fma",
+      "role": "ED5",
+      "title": "RAY OF LIGHT",
+      "artist": "Shoko Nakagawa",
+      "source": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "OP / both TV edits",
+      "title": "departure!",
+      "artist": "Masatoshi Ono",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "ED1",
+      "title": "Just Awake",
+      "artist": "Fear, and Loathing in Las Vegas",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "ED2",
+      "title": "HUNTING FOR YOUR DREAM",
+      "artist": "GALNERYUS",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "ED3",
+      "title": "REASON",
+      "artist": "Yuzu",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "ED4",
+      "title": "Nagareboshi Kirari",
+      "artist": "Yuzu",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "hunter",
+      "role": "ED5",
+      "title": "Hyori Ittai",
+      "artist": "Yuzu",
+      "source": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(2011_TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 1 OP",
+      "title": "JoJo Sono Chi no Sadame",
+      "artist": "Hiroaki TOMMY Tominaga",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 2 OP / ED",
+      "title": "BLOODY STREAM",
+      "artist": "Coda",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 OP1",
+      "title": "STAND PROUD",
+      "artist": "Jin Hashimoto",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 OP2",
+      "title": "JoJo Sono Chi no Kioku end of THE WORLD",
+      "artist": "JO STARS",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 OP1",
+      "title": "Crazy Noisy Bizarre Town",
+      "artist": "THE DU",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 OP1 alternate",
+      "title": "Crazy Noisy Bizarre Town EDM arrange Ver.",
+      "artist": "THE DU",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 OP2",
+      "title": "chase",
+      "artist": "batta",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 OP3",
+      "title": "Great Days",
+      "artist": "Karen Aoki Daisuke Hasegawa",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 final ED",
+      "title": "Great Days UNITS ver.",
+      "artist": "JO UNITED",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 5 OP1",
+      "title": "Fighting Gold",
+      "artist": "Coda",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 5 OP2",
+      "title": "Uragirimono no Requiem",
+      "artist": "Daisuke Hasegawa",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 6 OP1",
+      "title": "STONE OCEAN",
+      "artist": "ichigo",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 6 OP2",
+      "title": "Heaven’s falling down",
+      "artist": "sana",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 7 OP",
+      "title": "SPIN",
+      "artist": "Kroi",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Parts 1–2 / Part 6 final ED",
+      "title": "Roundabout",
+      "artist": "Yes",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 ED1",
+      "title": "Walk Like an Egyptian",
+      "artist": "The Bangles",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 ED2",
+      "title": "Last Train Home",
+      "artist": "Pat Metheny Group",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 special ED",
+      "title": "Akuyaku Kyosokyoku Oingo to Boingo",
+      "artist": "Makoto Yasumura Motoko Kumai",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 3 special ED",
+      "title": "Akuyaku Kyosokyoku Hol Horse to Boingo",
+      "artist": "Hidenobu Kiuchi Motoko Kumai",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 4 ED",
+      "title": "I Want You",
+      "artist": "Savage Garden",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 5 ED1",
+      "title": "Freek’n You",
+      "artist": "Jodeci",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 5 ED2",
+      "title": "Modern Crusaders",
+      "artist": "Enigma",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 6 ED",
+      "title": "Distant Dreamer",
+      "artist": "Duffy",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Part 7 ED",
+      "title": "Shinu ka Ikiru ka",
+      "artist": "Yuki Chiba",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Rohan OVA OP",
+      "title": "Theme of Thus Spoke Kishibe Rohan",
+      "artist": "Yugo Kanno",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "jojo",
+      "role": "Rohan OVA ED",
+      "title": "FINDING THE TRUTH",
+      "artist": "Yugo Kanno",
+      "source": "https://jojowiki.com/Music",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 1 OP1",
+      "title": "Guren no Yumiya",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 1 OP2",
+      "title": "Jiyuu no Tsubasa",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 1 ED1",
+      "title": "Utsukushiki Zankoku na Sekai",
+      "artist": "Yoko Hikasa",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 1 ED2",
+      "title": "great escape",
+      "artist": "cinema staff",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 2 OP",
+      "title": "Shinzou wo Sasageyo!",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 2 ED",
+      "title": "Yuugure no Tori",
+      "artist": "Shinsei Kamattechan",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 3 OP1",
+      "title": "Red Swan",
+      "artist": "YOSHIKI HYDE",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 3 OP2",
+      "title": "Shoukei to Shikabane no Michi",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 3 ED1",
+      "title": "Akatsuki no Requiem",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 3 ED2",
+      "title": "Name of Love",
+      "artist": "cinema staff",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Season OP1",
+      "title": "Boku no Sensou",
+      "artist": "Shinsei Kamattechan",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Season ED1",
+      "title": "Shogeki",
+      "artist": "Yuko Ando",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Season OP2",
+      "title": "The Rumbling",
+      "artist": "SiM",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Season ED2",
+      "title": "Akuma no Ko",
+      "artist": "Ai Higuchi",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Chapters special 1",
+      "title": "UNDER THE TREE",
+      "artist": "SiM",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Chapters special 2",
+      "title": "Nisen-nen... Moshiku wa... Niman-nen Ato no Kimi e...",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Chapters episodic OP",
+      "title": "Saigo no Kyojin",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Final Chapters episodic ED",
+      "title": "Itterasshai",
+      "artist": "Ai Higuchi",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Recap film ED",
+      "title": "YAMANAIAME",
+      "artist": "Hiroyuki Sawano",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Recap film ED",
+      "title": "theDOGS",
+      "artist": "Hiroyuki Sawano",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Recap film theme",
+      "title": "Guren no Zahyou",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Recap film theme",
+      "title": "Jiyuu no Daishou",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    },
+    {
+      "group": "titan",
+      "role": "Season 2 recap ED",
+      "title": "Requiem der Morgenrote",
+      "artist": "Linked Horizon",
+      "source": "https://en.wikipedia.org/wiki/Attack_on_Titan_(TV_series)",
+      "status": "unverified"
+    }
+  ],
+  "notes": [
+    "Official Naruto English catalog stops at Shippuden ED39; ED40 supplemented.",
+    "Title aliases/transliterations require manual recording identity verification.",
+    "Hunter departure TV edits should resolve to the same full-length recording where applicable.",
+    "Akatsuki no Requiem and Requiem der Morgenrote may be the same recording: deduplicate by ISRC.",
+    "JoJo official opening arrangement is a related version, not an unrelated remix.",
+    "Anime song roles indexed here are research candidates; complete availability remains unverified."
+  ]
+}

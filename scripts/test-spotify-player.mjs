@@ -1,0 +1,50 @@
+// Optional Playwright regression check; no browser dependency is shipped to visitors.
+import {fileURLToPath} from 'node:url';
+const repo=fileURLToPath(new URL('../',import.meta.url));
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import http from 'node:http';import path from 'node:path';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const root=path.join(repo,'dist'),out=path.join(repo,'.tool-cache/qa');
+fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
+const {build}=await import('esbuild');
+const fixture={playlists:{all:{uri:'spotify:album:4pJT0WKggr4xk149X8A6KC',url:'https://open.spotify.com/album/4pJT0WKggr4xk149X8A6KC'},persona:{uri:'spotify:album:4pJT0WKggr4xk149X8A6KC',url:'https://open.spotify.com/album/4pJT0WKggr4xk149X8A6KC'},elden:{uri:'spotify:album:6ucsCXHRL0OXnAM51V8Cb9',url:'https://open.spotify.com/album/6ucsCXHRL0OXnAM51V8Cb9'}},tracks:[]};
+const built=await build({entryPoints:[path.join(repo,'src/main.jsx')],bundle:true,write:false,outfile:'fixture.js',format:'esm',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-catalog',setup(b){b.onLoad({filter:/spotify-catalog\.json$/},()=>({contents:JSON.stringify(fixture),loader:'json'}))}}]});const bundle=built.outputFiles.find(f=>f.path.endsWith('.js')).text;
+const server=http.createServer((req,res)=>{if(req.url.startsWith('/react-app.js')){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(bundle);return;}let f=path.resolve(root,'.'+(new URL(req.url,'http://localhost').pathname==='/'?'/index.html':new URL(req.url,'http://localhost').pathname));if(!f.startsWith(root+path.sep))return res.writeHead(403).end();fs.readFile(f,(e,b)=>{res.writeHead(e?404:200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(e?'missing':b);});});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-gpu','--use-angle=d3d11']});
+
+const mock=`window.onSpotifyIframeApiReady({createController(el,options,callback){window.__spotify={creates:(window.__spotify?.creates||0)+1,loads:[],plays:0,pauses:0};const frame=document.createElement('iframe');frame.srcdoc='<p>Spotify test double</p>';el.replaceWith(frame);const listeners={};const c={addListener(n,fn){listeners[n]=fn;if(n==='ready')setTimeout(fn,0)},loadUri(uri){window.__spotify.loads.push(uri)},pause(){window.__spotify.pauses++;listeners.playback_update?.({data:{isPaused:true}})},play(){window.__spotify.plays++;listeners.playback_update?.({data:{isPaused:false}})},togglePlay(){window.__spotify.plays++;listeners.playback_update?.({data:{isPaused:false}})},destroy(){frame.remove()}};callback(c)}});`;
+const results={};
+try{
+ const p=await browser.newPage({viewport:{width:1280,height:720}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
+ await p.route('https://open.spotify.com/embed/iframe-api/v1',r=>r.fulfill({contentType:'text/javascript',body:mock}));
+ await p.goto('http://127.0.0.1:'+server.address().port+'/#game-log');
+ await p.locator('.collection-card').last().getByRole('button').click();await p.getByRole('button',{name:'Pause music',exact:true}).waitFor();
+ assert.equal(await p.evaluate(()=>window.__spotify.plays),1);
+ const frame=await p.locator('.spotify-host iframe').elementHandle();
+ await p.getByRole('button',{name:'Pause music',exact:true}).waitFor();
+ await p.locator('.music-expand').click();await p.getByRole('button',{name:'Close section',exact:true}).click();
+ await p.getByRole('button',{name:'Profile',exact:true}).click();await p.getByRole('heading',{name:'Profile',exact:true}).waitFor();
+ assert.equal(await frame.evaluate(e=>e===document.querySelector('.spotify-host iframe')),true);assert.equal(await p.evaluate(()=>window.__spotify.creates),1);
+ await p.getByRole('button',{name:'Close section',exact:true}).click();await p.getByRole('button',{name:'Game Log',exact:true}).click();
+ await p.locator('.collection-card').nth(2).getByRole('button').click();assert.deepEqual(await p.evaluate(()=>window.__spotify.loads),['spotify:album:6ucsCXHRL0OXnAM51V8Cb9']);
+ assert.equal(await frame.evaluate(e=>e.isConnected),true);assert.equal(await p.evaluate(()=>window.__spotify.plays),2);
+ await p.locator('.collection-card').nth(2).getByRole('button').click();assert.equal(await p.evaluate(()=>window.__spotify.loads.length),1);
+ assert.deepEqual(errors,[]);results.lifecycle={singleIframe:true,startsOnPlaylistSelection:true,samePlaylistNoRestart:true,navigationRetainsIframe:true,switchesPlaylist:true,errors};
+ await p.screenshot({path:path.join(out,'player-fixture.png')});await p.close();
+ const first=await browser.newPage();await first.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
+ await first.route('https://open.spotify.com/embed/iframe-api/v1',r=>r.fulfill({contentType:'text/javascript',body:mock}));
+ await first.goto('http://127.0.0.1:'+server.address().port);await first.waitForFunction(()=>!document.body.classList.contains('boot-loading'));
+ assert.equal(await first.locator('.spotify-host iframe').count(),0);
+ await first.getByRole('button',{name:'Profile',exact:true}).click();await first.getByRole('button',{name:'Pause music',exact:true}).waitFor();
+ assert.equal(await first.locator('.music-dock.is-minimized').count(),1);assert.equal(await first.evaluate(()=>window.__spotify.plays),1);
+ await first.getByRole('button',{name:'Close section',exact:true}).click();await first.getByRole('button',{name:'Contact',exact:true}).click();
+ assert.equal(await first.evaluate(()=>window.__spotify.plays),1);results.firstInteractionStartsBackgroundWithoutNavigationRestart=true;await first.close();
+ const blocked=await browser.newPage();await blocked.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));
+ await blocked.route('https://open.spotify.com/embed/iframe-api/v1',r=>r.abort());await blocked.goto('http://127.0.0.1:'+server.address().port+'/#game-log');await blocked.locator('.collection-card').last().getByRole('button').click();await blocked.getByRole('button',{name:'Retry',exact:true}).waitFor();assert.equal(await blocked.getByRole('link',{name:'Open in Spotify ↗'}).getAttribute('href'),fixture.playlists.persona.url);results.blockedScriptFallback=true;await blocked.close();
+ const real=await browser.newPage();await real.addInitScript(()=>localStorage.setItem('portfolio-motion','off'));await real.goto('http://127.0.0.1:'+server.address().port+'/#game-log');await real.locator('.collection-card').last().getByRole('button').click();
+ await real.waitForTimeout(15000);results.realEmbed={frames:await real.locator('.spotify-host iframe').count(),ready:await real.locator('.music-play').count(),fallback:await real.getByRole('link',{name:'Open in Spotify ↗'}).count()};await real.screenshot({path:path.join(out,'player-real.png')});await real.close();
+ console.log(JSON.stringify(results,null,2));fs.writeFileSync(path.join(out,'player-qa.json'),JSON.stringify(results,null,2));
+}finally{await browser.close();server.close();}

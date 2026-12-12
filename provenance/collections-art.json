@@ -1,0 +1,62 @@
+[
+  {
+    "id": "deadlock",
+    "sourceImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/bb234ef2fd0409fffbd0e0d0c470c05167d18535/capsule_616x353.jpg?t=1790716179",
+    "local": "assets/collections/deadlock.webp",
+    "bytes": 26898
+  },
+  {
+    "id": "elden",
+    "sourceImage": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+    "local": "assets/collections/elden.webp",
+    "bytes": 12902
+  },
+  {
+    "id": "fma",
+    "sourceImage": "https://www.fullmetalalchemistusa.com/og.jpg",
+    "local": "assets/collections/fma.webp",
+    "bytes": 15840
+  },
+  {
+    "id": "hunter",
+    "sourceImage": "https://dw9to29mmj727.cloudfront.net/social/87-HxH_600x314.jpg",
+    "local": "assets/collections/hunter.webp",
+    "bytes": 41566
+  },
+  {
+    "id": "jojo",
+    "sourceImage": "https://jojo-portal-anime.com/sbr/assets/images/common/ogp4.png",
+    "local": "assets/collections/jojo.webp",
+    "bytes": 40022
+  },
+  {
+    "id": "league",
+    "sourceImage": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/565197caf987af4e4da307df6e2b235a28714736-837x469.jpg?accountingTag=LoL?w=1200&h=630&fm=webp&fit=crop&crop=center",
+    "local": "assets/collections/league.webp",
+    "bytes": 9292
+  },
+  {
+    "id": "naruto",
+    "sourceImage": "https://naruto-official.com/anime/series/naruto2_visual.webp",
+    "local": "assets/collections/naruto.webp",
+    "bytes": 45218
+  },
+  {
+    "id": "persona",
+    "sourceImage": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg?t=1783356822",
+    "local": "assets/collections/persona.webp",
+    "bytes": 28076
+  },
+  {
+    "id": "rdr2",
+    "sourceImage": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+    "local": "assets/collections/rdr2.webp",
+    "bytes": 20766
+  },
+  {
+    "id": "titan",
+    "sourceImage": "https://shingeki.tv/final/img/ogp_3.jpg",
+    "local": "assets/collections/titan.webp",
+    "bytes": 45416
+  }
+]

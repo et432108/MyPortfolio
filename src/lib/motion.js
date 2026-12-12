@@ -1,5 +1,7 @@
 import { NativeFlightPlayer } from './native-flights.js';
-export const SECTION_FLIGHTS=Object.freeze([20,5,30,10,41,35]);
+export const SECTION_FLIGHTS=Object.freeze([20,5,30,10,41,35,35,30,5]);
+// New content reuses complete existing compositions, including their star alignment.
+export const SECTION_SCENES=Object.freeze([0,1,2,3,4,5,5,2,1]);
 const $=s=>document.querySelector(s);
 const ease='cubic-bezier(.16,.86,.24,1)';
 export class MenuMotion{
@@ -46,7 +48,7 @@ export class MenuMotion{
    if(!this.flight.cache.get(id)?.value)this.wipe();
    await this.flight.prepare(id).catch(()=>null);if(sequence!==this.sequence)return false;
   }
-  document.body.classList.add('section-open');document.body.dataset.section=i;this.art.src='assets/native/'+plate;
+  document.body.classList.add('section-open');document.body.dataset.section=SECTION_SCENES[i];this.art.src='assets/native/'+plate;
   if(!animate||this.reduced||!this.nativeFaceVerified)return true;return this.flight.play(id);
  }
  panel(entering){this.run(this.dialog,[{translate:entering?'-160px 24px':'-35px 0',opacity:0},{translate:'8px 0',opacity:1,offset:.78},{translate:'0 0',opacity:1}],{duration:entering?260:180,fill:'backwards'});}

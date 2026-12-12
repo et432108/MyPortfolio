@@ -6,6 +6,7 @@ import { SectionContent } from './components/Sections.jsx';
 import { sections } from './sections.js';
 import { projects } from './lib/data.js';
 import { SECTION_FLIGHTS } from './lib/motion.js';
+import { YouTubePlayer } from './components/YouTubePlayer.jsx';
 
 function savedMotion() {
   try { return localStorage.getItem('portfolio-motion')==='off'; }
@@ -33,6 +34,15 @@ export function App() {
   const [view, setView] = useState(null);
   const [reduced, setReduced] = useState(savedMotion);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [activePlaylist,setActivePlaylist]=useState(null),[musicExpanded,setMusicExpanded]=useState(false);
+  function choosePlaylist(id){setActivePlaylist(id);setMusicExpanded(true);sound('open');}
+  useEffect(()=>{
+    if(boot.state!=='ready'||activePlaylist)return;
+    // Start the master collection after the first visitor interaction, not on page load.
+    function startBackgroundMusic(){setActivePlaylist(current=>current??'all');}
+    document.addEventListener('click',startBackgroundMusic,{once:true});
+    return()=>document.removeEventListener('click',startBackgroundMusic);
+  },[boot.state,activePlaylist]);
   const initialReduced = useRef(reduced);
   const motion = useRef(null), buttons = useRef([]), dialog = useRef(null), closeButton = useRef(null);
   const lastFocused = useRef(null), selection = useRef(0), generation = useRef(0), opening = useRef(false);
@@ -137,7 +147,10 @@ export function App() {
     sound('cancel');
     routeTo();
     const target = lastFocused.current;
-    (target?.isConnected && !dialog.current.contains(target) ? target : buttons.current[selection.current])?.focus();
+    const request=generation.current;
+    requestAnimationFrame(()=>{
+      if(request===generation.current)(target?.isConnected && !dialog.current.contains(target) ? target : buttons.current[selection.current])?.focus();
+    });
   }
   function closePanel() {
     if (view?.kind==='project') openSection(1, { animate:false });
@@ -188,7 +201,9 @@ export function App() {
   useLayoutEffect(() => {
     if (!view) return;
     const element = dialog.current, entering = !element.open;
-    if (entering) element.showModal();
+    // Non-modal dialog keeps the persistent music controls reachable.
+    // The stage is explicitly inert while content is open.
+    if (entering) element.show();
     element.scrollTop = 0;
     motion.current.panel(entering);
     closeButton.current.focus();
@@ -198,7 +213,11 @@ export function App() {
     function keydown(event) {
       if(boot.state!=='ready')return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
-      if (dialog.current.open) return;
+      if (dialog.current.open) {
+        if(event.key==='Escape'){event.preventDefault();closePanel();}
+        return;
+      }
+      if(event.target.closest('.music-dock'))return;
       if (event.key==='Escape' && opening.current) {
         event.preventDefault(); goHome(); return;
       }
@@ -232,8 +251,8 @@ export function App() {
       <button onClick={continueWithoutMotion}>Continue without motion</button>
     </div>}
     <svg width="0" height="0" aria-hidden="true"><defs><filter id="red-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" /></filter></defs></svg>
-    <a className="skip-link" href="#commands" onClick={e => { e.preventDefault(); buttons.current[selection.current]?.focus(); }}>Skip to navigation</a>
-    <div id="game-frame" inert={boot.state!=='ready'} aria-hidden={boot.state!=='ready'}>
+    <a className="skip-link" href="#commands" tabIndex={view?-1:0} aria-hidden={!!view} onClick={e => { e.preventDefault(); buttons.current[selection.current]?.focus(); }}>Skip to navigation</a>
+    <div id="game-frame" inert={boot.state!=='ready'||!!view} aria-hidden={boot.state!=='ready'||!!view}>
       <StarBackground />
       <JokerTransition ref={motion} initialReduced={initialReduced.current} />
       <header>
@@ -248,6 +267,7 @@ export function App() {
       <MenuHeading selected={selected} />
       <footer><span><kbd>↑</kbd><kbd>↓</kbd> Select &nbsp; <kbd>Enter</kbd> Open &nbsp; <kbd>Esc</kbd> Back</span><button id="about-assets" onClick={() => openUtility('about')}>About this presentation</button></footer>
     </div>
+    {view&&<div className="panel-dismiss" aria-hidden="true" onPointerDown={e=>{e.preventDefault();closePanel();}}/>}
     <dialog id="content-dialog" ref={dialog} aria-labelledby="panel-title"
       onCancel={e => { e.preventDefault(); closePanel(); }}
       onClick={e => {
@@ -256,7 +276,8 @@ export function App() {
         if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) closePanel();
       }}>
       <div className="panel-top"><span id="panel-index">{panelIndex(view)}</span><button id="close-panel" ref={closeButton} aria-label="Close section" onClick={closePanel}>Back <kbd>Esc</kbd></button></div>
-      <div id="panel-content"><SectionContent view={view} onProject={openProject} onProjects={() => openSection(1,{ animate:false })} reduced={reduced} onReduced={changeReduced} /></div>
+      <div id="panel-content"><SectionContent view={view} onProject={openProject} onProjects={() => openSection(1,{ animate:false })} reduced={reduced} onReduced={changeReduced} onPlaylist={choosePlaylist} activePlaylist={activePlaylist}/></div>
     </dialog>
+    <YouTubePlayer active={activePlaylist} expanded={musicExpanded} onExpanded={setMusicExpanded} onSelect={choosePlaylist} available={boot.state==='ready'}/>
   </>;
 }

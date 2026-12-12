@@ -1,0 +1,103 @@
+# Portfolio expansion — session handoff
+
+Updated: 2026-12-12. Canonical repository: `MyPortfolio`. Production: https://www.ethanpacheco.dev/
+
+## Latest music direction
+- User wants background music without visitor Spotify login, then requested YouTube OST sources and use of a desktop ytmp3 converter, followed by “PROCEED”.
+- Explained that copyrighted OST copying/republication cannot be performed without permission; offered official listening links/embeds or authorized local audio. No rights-holder authorization supplied. Desktop converter was not opened and no music was downloaded.
+- Saved representative official YouTube listening-source research in `provenance/youtube-music-sources.json`. This is not a complete OST collection, permission grant, or tested embed catalog. Deadlock has no official upload confirmed; base Persona 5 link remains a candidate pending direct verification.
+- Spotify code still exists locally; no switch to local audio or YouTube player has been implemented. Do not report background music as operational: public Spotify catalog remains empty.
+- Previous preview/setup command sessions are no longer listed as running. Check/restart services before claiming local URLs work. No deployment approved.
+
+## Original requirements
+- Extend the existing Persona 5 React portfolio; preserve layout, typography, Steam character animations, sounds, routing and existing content. No redesign.
+- Add SOUNDTRACK, WATCHLIST, GAME LOG with matching interactive navigation.
+- Anime ranking: JoJo's Bizarre Adventure; Hunter × Hunter (2011); Fullmetal Alchemist: Brotherhood; Naruto; Attack on Titan. Official artwork, rank, description, hover/focus animation, playlist access. Cover every released animated JoJo part, Naruto/Shippuden, all AoT seasons/specials.
+- Game ranking: League of Legends; Deadlock; Elden Ring; Red Dead Redemption 2; Persona5 Royal. Official artwork, genres, developers, rank, soundtrack access. Only personal achievement supplied: League Grandmaster and jungle experience.
+- Phantom Frequencies master Spotify playlist and individual anime/game playlists. Categories ALL TRACKS / ANIME / GAMING / PERSONA. Every official anime OP/ED; game OSTs including League champion/event music, Deadlock, Elden Ring + expansion, RDR2 + score, Destiny 2 + expansions, P5/P5R. Original artists/full-length recordings; no covers, unrelated remixes or duplicates. Verify each track; distinguish unavailable from unverified.
+- Persistent responsive Spotify Embed with supported controls, minimize/expand, playlist switching, no autoplay or navigation restart. Reuse existing Persona integration if found.
+- Free static hosting, no exposed credentials, no recurring authentication, secure one-time authorization if needed. Actual tests/build/lint; document limitations and manual setup.
+- **DO NOT DEPLOY OR PUSH until user approves final implementation.**
+
+## Explicit decisions / authorization
+- Latest steering: user requests automatic background music. First visitor click now starts the configured master playlist with the dock minimized; selecting a playlist starts that playlist. Navigation does not restart it. This supersedes the earlier separate Play-click requirement; browsers may still require Play. Actual catalog remains unconfigured pending authorization.
+- User said proceed with this expansion.
+- User confirms they already have Spotify Premium and requests a login website for initial authorization. Sent https://developer.spotify.com/dashboard. Never request password, secret or token in chat.
+- No deployment approval for this task. Earlier deployment permission is superseded.
+
+## Verified architecture and sources
+- React 19 + esbuild, custom static build `scripts/build.mjs`, output `dist`. No lint/test scripts at baseline. Git working tree clean before edits.
+- `App.jsx` owns hash navigation, modal content, motion controller, startup predecode gate. Six original sections map to six native flight clips; new sections must reuse consistent art/clip/layout mappings.
+- No existing Spotify player or Persona music integration found in source. Spotify text only describes the unrelated Tempo portfolio project. Existing music-like assets are menu sound effects.
+- Official Embed API: https://developer.spotify.com/documentation/embeds/references/iframe-api — controller creation, loadEntity/loadUri, play/pause/togglePlay, playback events. Do not invent next-track/volume API controls.
+- Playback limitations: https://developer.spotify.com/documentation/embeds/tutorials/troubleshooting — encrypted-media/browser restrictions may produce short previews. Full playback cannot be promised.
+- Developer access: https://developer.spotify.com/personal/blog/2026-02-06-update-on-developer-access-and-platform-security — Premium requirement for development apps. User already has Premium.
+- OAuth PKCE: https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow ; redirect rules: https://developer.spotify.com/documentation/web-api/concepts/redirect_uri . Use loopback literal IP, not localhost, for HTTP OAuth callback.
+- Playlist endpoints: https://developer.spotify.com/documentation/web-api/reference/create-playlist ; https://developer.spotify.com/documentation/web-api/reference/add-items-to-playlist . Current create endpoint is POST /me/playlists.
+- JoJo release scope verified: https://jojo-portal-anime.com/sbr/ lists Steel Ball Run stages 1–3 streaming. Include released Part 7 in addition to Parts 1–6; do not assume Stone Ocean is latest.
+- Latest Spotify changes checked: https://developer.spotify.com/personal/documentation/web-api/references/changes/december-2026 — Development Mode is now called Personal tier; batch catalog endpoints restored, playlist items endpoint `/playlists/{id}/items`. Do not rely only on February restrictions.
+- Artwork downloaded from official publisher/licensor sites and Steam product pages. Source image URLs and optimized file sizes in `provenance/collections-art.json`. Naruto uses the actual Shippuden key visual, not the generic Naruto/Boruto site banner.
+
+## Completed
+- Inspected repository architecture, existing navigation/motion/style/build and checked for existing Spotify integration.
+- Researched initial Spotify documentation and current JoJo release scope.
+- Added all three navigation commands using the existing bitmap lettering, selection state, sounds and motion controller. The original six desktop command positions are unchanged. New sections reuse complete existing art/flight/star compositions via `SECTION_SCENES`; no new animation frames to preload.
+- Added ranked Watchlist and Game Log cards, descriptions, genres/developers, official local WebP artwork, keyboard hover/focus treatment and playlist buttons. Rankings match user order; League displays only the supplied Grandmaster/jungle facts.
+- Added Soundtrack category filters and persistent responsive Spotify dock, minimize/expand, official Embed, supported play/pause, playlist switching, error Retry/Open in Spotify fallback. No autoplay and no Web API in the shipped site.
+- Content dialog uses `show()` plus an inert stage and dismiss overlay instead of `showModal()`, so the persistent player remains keyboard accessible outside it. Escape, outside click, Back and restored focus remain supported.
+- Built loopback-only OAuth PKCE setup at http://127.0.0.1:4381 (running command session 51992 in this session). Client ID entered on local form; secrets/tokens are never shown or written. Initial authorization remains incomplete.
+- Prepared maintenance request and playlist-creation scripts. **Creation script has only syntax validation, not a live account run.** Requires completed reviewed recording audit, deduplicates by ISRC/URI, checkpoints newly created public playlists and exports public catalog. Not shipped in dist.
+- Prepared 149 anime research candidate entries plus game release scope in `provenance/MUSIC_AUDIT.md`. These are not verified Spotify recordings and are not imported into the public player.
+- Local preview running at http://127.0.0.1:4175 (command session 9415). Production untouched; no commit/push/deploy.
+
+## Remaining
+- User must finish Spotify app setup/authorization using the local page. Signing into the Dashboard alone does not grant API access; create app with `http://127.0.0.1:4381/callback`, enter its public Client ID locally and consent on Spotify.
+- Reconcile complete anime scope, verify every candidate's original full-length recording, aliases and actual Spotify availability. Audit all official game releases through the current date, including League champion/events and Destiny expansions. Candidate indexes are not proof of completeness.
+- Record unavailability with market/date/evidence; do not label unverified songs unavailable. Create master/individual playlists only after audit, verify counts/contents, export real IDs, and test them in the player. No requested playlists created yet.
+- Verify authenticated full playback manually after authorization; logged-out real Embed currently displays Preview, as expected.
+- Review final populated implementation with user and obtain deployment approval. Do not deploy an empty catalog as completed work.
+
+## Modified files
+- Source: `src/App.jsx`, `sections.js`, `main.jsx`, `index.html`, `collections.css`, `components/Navigation.jsx`, `Sections.jsx`, new `Collections.jsx`, `SpotifyPlayer.jsx`, `lib/motion.js`, new `collections.js`, `spotify-catalog.json`.
+- Build/checks: `package.json`, `scripts/build.mjs`, new `check.mjs`, `test-collections.mjs`, `test-spotify-player.mjs`.
+- Local maintenance: `scripts/spotify-setup.mjs`, `spotify-request.mjs`, `create-spotify-playlists.mjs`.
+- Documentation/provenance: this file, `SPOTIFY_SETUP.md`, `provenance/MUSIC_AUDIT.md`, `music-candidates.json`, `collections-art.json`.
+- Generated: `dist/index.html`, `react-app.js`/map, `react-app.css`/map, ten `dist/assets/collections/*.webp` images. No new npm dependencies or lockfile changes.
+
+## Known limitations / bugs
+- No Spotify connector in this session. Account authorization not yet available.
+- No tracks verified yet; no claim of complete catalog coverage.
+- Public catalog deliberately empty with “Playlist being prepared” states. Player tests use two verified official **album** IDs injected into an isolated test bundle, not fake playlist IDs or production config.
+- Embed has no documented custom next-track/volume methods; use its built-in track controls and device/Spotify volume. Full-length playback is browser/account/region dependent; tested logged-out embed shows Preview.
+- Existing flight assets are reused, not newly created game-specific character transitions.
+- Browser tests require external Playwright/Chromium. No production dependency added. Set PLAYWRIGHT_MODULE and CHROMIUM_PATH; see SPOTIFY_SETUP.md.
+
+## Test results
+- Background-music update: build and project validation pass; updated browser regression checks first-click background start and navigation persistence.
+- `node scripts/check.mjs` PASS: 20 modules' syntax, unique routes, artwork existence, catalog link integrity. `npm run lint` is this project-specific validator, not ESLint.
+- `node scripts/build.mjs` PASS: static output + 277 existing animation frames; generated CSS included in output checks.
+- `test-collections.mjs` PASS at 1280×720, 390×844, 360×640: all nine sections, category filtering, ranked cards, playlist buttons, hash routes, Escape, no horizontal overflow or page errors. Screenshots inspected; corrected small-screen heading overlap.
+- `test-spotify-player.mjs` PASS: fixture verifies single iframe across navigation/minimize, no autoplay, no restart on same selection, playlist switch, blocked-script fallback. Real Spotify Embed separately loads with ready controls; does not claim full authenticated playback.
+- `work/expansion-animated-qa.mjs` PASS all nine routes with original Steam animations enabled at 1280×720, no page errors.
+- `work/loader-recovery-test.mjs` PASS stalled preparation timeout, Retry recovery, Continue without motion + working Contact, no page errors.
+- Test artifacts: repo `.tool-cache/qa` (ignored); additional animation/recovery artifacts under workspace `work/expansion`. Two confirmed album fixture URLs documented in MUSIC_AUDIT.md.
+
+## Current direction — December 12, 2026 (supersedes Spotify runtime notes above)
+- User approved persistent YouTube embeds without visitor Spotify login, then explicitly confirmed a Wrapped-style recap of the music collection.
+- Active runtime is now YouTubePlayer, mounted once outside section content. No Spotify authorization is needed for this runtime. Older Spotify setup files and tests are historical; test:youtube replaces test:spotify.
+- Added four manually navigable recap cards to Soundtrack: catalog totals, user-ranked #1 anime, user-ranked #1 game, Persona spotlight. No invented listening history, listening minutes, or Spotify account data. Counts derive from the catalog.
+- Added 12 researched official listening uploads across 10 groups. These are a starter selection, NOT complete OSTs/openings/endings. Deadlock remains unavailable pending confirmation of an official source. No MP3s downloaded or rehosted.
+- YouTube video stays visible (minimum 200×200) even when controls are collapsed. First visitor click requests music; browser autoplay restrictions can still require Play. Changing sections or collapsing controls preserves the same iframe and queue. Empty collections stop prior audio.
+- Queue controls: previous/next, individual selection, volume, play/pause; errors include Retry and Open in YouTube. Lazy script load avoids YouTube requests before interaction.
+- Sources checked: https://developers.google.com/youtube/iframe_api_reference and https://developers.google.com/youtube/terms/required-minimum-functionality . Regional, age, rights-holder and browser restrictions may prevent embedded playback; no universal availability promised.
+- New/changed this turn: src/components/YouTubePlayer.jsx, Collections.jsx, src/lib/youtube-catalog.js, src/App.jsx, src/collections.css, scripts/youtube-fixture.mjs, test-youtube-player.mjs, test-collections.mjs, check.mjs, package.json; generated dist React bundle/CSS. Existing Spotify component and maintenance scripts remain inactive.
+- Validation PASS: syntax/catalog/artwork checks (24 modules); production build including 277 preserved frames; mocked YouTube lifecycle checks (lazy startup, iframe persistence, route stability, recap selection, queue/volume controls, blocked-autoplay UI, empty collection stop).
+- Browser regression PASS: all nine routes, recap navigation, category filters, playlist buttons, hash/Escape, no page errors or horizontal overflow at 1280×720, 390×844, 360×640. Mobile menu now scrolls above visible player; fixed footer intercepting Contact. Mobile screenshot inspected.
+- Live embed initial restricted-network check timed out before iframe creation. This is not proof of live playback; a network-enabled retry is being checked separately.
+- Local preview restarted at http://127.0.0.1:4175/ . No commit, push or deployment. Approval is still required before deployment.
+- Remaining: verify live anonymous playback in the visitor environment; complete catalog scope/source audit; user review and deployment approval. Old Spotify authorization/completion tasks are superseded unless user requests Spotify again.
+- Network-enabled live anonymous YouTube test PASS for the initial Take Over upload: real iframe loaded, API reported PLAYING (Pause button visible) after initial Profile click. Saved youtube-live.png shows live embed. This verifies the initial track in this browser, not every catalog entry or region. Prior restricted-network timeout was resolved by network-enabled test.
+
+## Deployment authorization — December 12, 2026
+- User explicitly approved publishing the current implementation: “run on my site”. This supersedes the earlier deployment hold for the reviewed starter catalog, YouTube player and collection recap.
+- Remote main matches local base dec8ce6. Publishing via existing GitHub-to-Vercel production workflow, without co-author attribution. No credentials or local caches included.

@@ -5,6 +5,7 @@ const glyphMap = { A:[1397,29,86,112],C:[555,195,133,121],D:[964,212,106,91],E:[
 function Lettering({ label }) {
   const letters = [...label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()];
   return letters.map((letter, index) => {
+    if(letter===' ')return <span className="glyph-space" key={index} style={{width:22,flex:'none'}}/>;
     const glyph = glyphMap[letter];
     if (!glyph) return <span className="fallback-letter" key={index}>{letter}</span>;
     const [x,y,w,h,atlas=5] = glyph;
@@ -22,7 +23,7 @@ export function Navigation({ selected, buttons, onSelect, onOpen, canHover }) {
     <div className="command-caption" aria-hidden="true">SELECT A COMMAND</div>
     <nav id="commands" aria-label="Portfolio sections">
       {sections.map(({ label }, index) => <button
-        key={label} className="command" data-section={index} aria-label={label}
+        key={label} className={`command${index>=6?' collection-command':''}`} data-section={index} aria-label={label}
         aria-current={selected===index ? 'true' : 'false'}
         ref={node => { buttons.current[index] = node; }}
         onPointerEnter={() => { if (canHover()) onSelect(index); }}
@@ -31,7 +32,7 @@ export function Navigation({ selected, buttons, onSelect, onOpen, canHover }) {
         <span className="glyphs" aria-hidden="true"><Lettering label={label} /></span>
       </button>)}
     </nav>
-    <div id="menu-caption"><span id="selection-number">0{selected+1} / 06</span><p id="selection-description">{sections[selected].description}</p></div>
+    <div id="menu-caption"><span id="selection-number">0{selected+1} / {String(sections.length).padStart(2,'0')}</span><p id="selection-description">{sections[selected].description}</p></div>
   </main>;
 }
 

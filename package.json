@@ -6,7 +6,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node serve.mjs dist",
-    "dev": "node scripts/build.mjs --watch"
+    "dev": "node scripts/build.mjs --watch",
+    "lint": "node scripts/check.mjs",
+    "test:browser": "node scripts/test-collections.mjs",
+    "test:youtube": "node scripts/test-youtube-player.mjs",
+    "spotify:setup": "node scripts/spotify-setup.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

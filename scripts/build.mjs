@@ -45,7 +45,7 @@ if (process.argv.includes('--watch')) {
   console.log(`Install invocation directory: ${process.env.INIT_CWD || '(direct Node invocation)'}`);
   await build(options);
   const manifest = JSON.parse(await readFile(path.join(outputDir, 'assets/native/flights/manifest.json'), 'utf8'));
-  const files = ['index.html', 'react-app.js', 'styles.css', 'scene-layouts.css',
+  const files = ['index.html', 'react-app.js', 'react-app.css', 'styles.css', 'scene-layouts.css',
     ...manifest.clips.flatMap(clip => [...clip.frames, clip.artLayout.src])];
   await Promise.all(files.map(file => access(path.join(outputDir, file))));
   console.log(`Verified deployment output: ${outputDir}`);
