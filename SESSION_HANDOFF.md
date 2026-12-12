@@ -124,3 +124,9 @@ Updated: 2026-12-12. Canonical repository: `MyPortfolio`. Production: https://ww
 - App requests the existing master YouTube queue when startup finishes. Browser autoplay block falls back to first click; cannot promise audible autoplay before user interaction. All 12 currently cataloged uploads loop through setLoop(true), not a newly created public YouTube playlist or a complete all-OST catalog. Existing limitation remains.
 - Volume slider is always visible beside play/pause, including collapsed controls. Video remains visibly embedded; hidden audio-only YouTube playback is not implemented. No credential setup needed.
 - Tests PASS: build/validation, 3 viewport navigation and exact shared-style assertions, player startup queue/loop flag/visible slider/queue switch/persistence/blocked autoplay/empty collection. Remaining: external audio availability can differ by region and browser.
+- Published a34d0eb; Vercel reports SUCCESS at https://vercel.com/ethan-p1/myportfolio-src/22U6V6arpxqczoAYSzJVVDZahrPi . Post-deployment browser check was NOT executed: automatic approval review failed due to usage limit, not an unsafe-action determination. Local comparison and functional tests passed; do not claim this revision received a final live-browser check. User subsequently said PROCEED; deployment success was confirmed through GitHub's Vercel status.
+
+## Menu spacing and personal top five — December 12, 2026
+- Reduced new-command vertical spacing from 55px to 42px on desktop/mobile: Soundtrack 330, Watchlist 372, Game Log 414. This matches the smaller whole-button scale and closes the reported gap.
+- Watchlist now explicitly says MY TOP 5 ANIME and describes the list as personal favorites ranked #1–#5. Existing exact user-supplied ordering preserved.
+- Build and nine-route browser checks passed across desktop and two mobile sizes; updated menu screenshot compared before publishing.

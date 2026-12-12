@@ -19,8 +19,8 @@ function CollectionRecap({onPlaylist}) {
 
 export function RankedCollection({type,onPlaylist}) {
   const watch=type==='anime',items=watch?anime:games;
-  return <><p className="eyebrow">PERSONAL FAVORITES / TOP FIVE</p><h1 id="panel-title">{watch?'Watchlist':'Game Log'}</h1>
-    <p className="lede">{watch?'The anime at the top of my list.':'The games at the top of my list.'}</p>
+  return <><p className="eyebrow">{watch?'MY TOP 5 ANIME':'PERSONAL FAVORITES / TOP FIVE'}</p><h1 id="panel-title">{watch?'Watchlist':'Game Log'}</h1>
+    <p className="lede">{watch?'My five favorite anime, ranked from #1 to #5.':'The games at the top of my list.'}</p>
     <ol className="ranked-collection">{items.map((item,index)=><li key={item.id} className="collection-card">
       <div className="collection-art"><img src={`assets/collections/${item.id}.webp`} alt={`${item.title} official artwork`} width="640" height="360" loading="lazy" decoding="async"/><span className="collection-rank" aria-label={`Rank ${index+1}`}>{String(index+1).padStart(2,'0')}</span></div>
       <div className="collection-copy"><h2>{item.title}</h2>{item.genre&&<p className="collection-meta">{item.genre} / {item.developer}</p>}
