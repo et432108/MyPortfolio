@@ -176,3 +176,5 @@ Added user-provided gaming preferences and original Grandmaster screenshot in di
 2026-12-12 — Removed the selected JoJo synopsis in src/lib/collections.js. Kept Golden Wind and Johnny Joestar. Rebuilt local preview.
 2026-12-12 — Removed remaining summaries from all Top 5 anime and gaming cards in collections.js and Collections.jsx. Build and lint passed. Verified all ten cards retain personal picks without descriptions. Local only.
 2026-12-13 — Owner approved publishing My Music, Spotify covers, updated favorites, Grandmaster screenshot and removal of summaries. Build, lint, tracker tests and eight browser routes at three sizes passed.
+Published 058c696 to main. Chromium verified www.ethanpacheco.dev with 15 cover placements across three ranges, both five-card lists without summaries, all personal picks and 1239x698 Grandmaster screenshot.
+2026-12-13 — Corrected the previous release. Removed remaining series details and game metadata lines, retained personal picks, artwork, rank and official links. Updated asset versions and tested both lists for any nested details or descriptive paragraphs at three viewport sizes. Build and lint passed.

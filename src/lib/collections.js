@@ -1,10 +1,10 @@
-// Rankings and League achievement supplied by Ethan. Descriptions are factual summaries.
+// Rankings and League achievement supplied by Ethan.
 export const anime = [
-  {id:'jojo',picks:[["Favorite part","Part 5 · Golden Wind"],["Best Joestar","Johnny Joestar"]],title:"JoJo's Bizarre Adventure",scope:'Phantom Blood · Battle Tendency · Stardust Crusaders · Diamond Is Unbreakable · Golden Wind · Stone Ocean · Steel Ball Run (released stages)',source:'https://jojo-portal-anime.com/sbr/'},
-  {id:'hunter',picks:[["Favorite arc","Chimera Ant"]],title:'Hunter × Hunter (2011)',scope:'2011 television series',source:'https://www.viz.com/hunter-x-hunter'},
-  {id:'fma',picks:[["Favorite character","Greed"]],title:'Fullmetal Alchemist: Brotherhood',scope:'Brotherhood television series',source:'https://fullmetalalchemistusa.com/'},
-  {id:'naruto',picks:[["Favorite character","Killer Bee"]],title:'Naruto',scope:'Naruto · Naruto: Shippuden',source:'https://naruto-official.com/en/anime'},
-  {id:'titan',picks:[["Favorite character","Levi"]],title:'Attack on Titan',scope:'Seasons 1–3 · The Final Season · The Final Chapters specials and episodic editions',source:'https://shingeki.tv/final/'},
+  {id:'jojo',picks:[["Favorite part","Part 5 · Golden Wind"],["Best Joestar","Johnny Joestar"]],title:"JoJo's Bizarre Adventure",source:'https://jojo-portal-anime.com/sbr/'},
+  {id:'hunter',picks:[["Favorite arc","Chimera Ant"]],title:'Hunter × Hunter (2011)',source:'https://www.viz.com/hunter-x-hunter'},
+  {id:'fma',picks:[["Favorite character","Greed"]],title:'Fullmetal Alchemist: Brotherhood',source:'https://fullmetalalchemistusa.com/'},
+  {id:'naruto',picks:[["Favorite character","Killer Bee"]],title:'Naruto',source:'https://naruto-official.com/en/anime'},
+  {id:'titan',picks:[["Favorite character","Levi"]],title:'Attack on Titan',source:'https://shingeki.tv/final/'},
 ];
 export const games = [
   {id:'league',picks:[["Favorite champions","Viego and Sylas"]],title:'League of Legends',genre:'MOBA',developer:'Riot Games',promotion:'assets/collections/grandmaster.png',achievement:'Grandmaster · Jungle',source:'https://www.leagueoflegends.com/en-us/'},

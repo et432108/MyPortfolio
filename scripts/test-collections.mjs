@@ -33,10 +33,12 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
   if(name==='My Top 5'){
    assert.equal(await page.locator('.collection-card').count(),5);
    await page.getByRole('button',{name:'Gaming',exact:true}).click();assert.equal(await page.locator('.collection-card').count(),5);assert.equal(await page.locator('.collection-copy h2').first().textContent(),'League of Legends');
+   assert.equal(await page.locator('.collection-copy :is(details,summary,p:not(.rank-badge))').count(),0);
    assert.deepEqual(await page.locator('.personal-picks dd').allTextContents(),['Viego and Sylas','Deadman Danny and Drifter','Melee','Arthur Morgan','Joker']);
    await page.locator('.promotion img').evaluate(img=>{img.loading='eager';return img.decode()});
    await page.screenshot({path:out+'/gaming-'+viewport.width+'.png'});
    await page.getByRole('button',{name:'Anime',exact:true}).click();assert.equal(await page.locator('.collection-copy h2').first().textContent(),"JoJo's Bizarre Adventure");
+   assert.equal(await page.locator('.collection-copy :is(details,summary,p:not(.rank-badge))').count(),0);
    assert.deepEqual(await page.locator('.personal-picks dd').allTextContents(),['Part 5 · Golden Wind','Johnny Joestar','Chimera Ant','Greed','Killer Bee','Levi']);
    await page.locator('.collection-art img').first().evaluate(img=>img.decode());
    await page.screenshot({path:`${out}/${name.replaceAll(' ','-')}-${viewport.width}.png`});
