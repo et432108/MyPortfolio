@@ -119,3 +119,21 @@ body .music-dock.youtube-dock{left:50%;right:auto;bottom:12px;transform:translat
 @keyframes story-in{from{opacity:.3;translate:8px 0}}
 @media(prefers-reduced-motion:reduce){.story-page{animation:none}}.motion-paused .story-page{animation:none}
 @container(max-width:290px){.story-nav button{font-size:10px;padding:2px}.story-page{padding:14px}}
+
+#panel-content .ranking-title{word-spacing:.15em;letter-spacing:-.035em;margin-bottom:16px}
+.ranking-title + .filters{margin:0 0 18px}
+.ranking-title + .filters .filter{min-height:44px;padding:8px 20px}
+.ranked-collection{margin-top:0;gap:20px}
+.personal-picks{margin:14px 0;border-left:4px solid #ff122c;padding-left:12px;display:grid;gap:10px}
+.personal-picks dt{color:#4eeddf;text-transform:uppercase;letter-spacing:1px;font:900 11px/1.4 Arial,sans-serif}
+.personal-picks dd{margin:2px 0 0;font:700 italic 19px/1.2 Georgia,serif}
+.collection-scope summary{cursor:pointer;padding:8px 0}
+.collection-actions a{display:inline-flex;align-items:center;min-height:40px}
+
+.promotion,.promotion img{display:block;width:100%;height:auto}.promotion{margin:12px 0;cursor:zoom-in}
+
+.track-cover{display:block;flex:none;object-fit:contain}
+.story-page>.track-cover{margin:0 0 14px;width:min(124px,55%);height:auto}
+.spotify-top-list li{gap:10px}
+.spotify-top-list li>span{min-width:0;overflow-wrap:anywhere}
+@container(max-width:290px){.spotify-top-list li{gap:6px}.spotify-top-list .track-cover{width:38px;height:38px}.spotify-top-list strong{font-size:20px}}

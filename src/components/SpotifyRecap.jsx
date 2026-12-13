@@ -3,10 +3,17 @@ import {connectSpotify,disconnectSpotify,spotifyConnected,spotifyReady,spotifyRe
 import {spotifyClientId} from '../lib/spotify-config.js';
 import showcase from '../lib/spotify-showcase.json';
 
+function Cover({item,size}){
+  const src=item.cover||item.album?.images?.[0]?.url;
+  const [failed,setFailed]=useState(null);
+  if(!src||src===failed)return null;
+  return <img className="track-cover" src={src} alt="" width={size} height={size} decoding="async" onError={()=>setFailed(src)}/>;
+}
+
 function SpotifyList({title,items}){
   return <section><h3>{title}</h3>{!items.length?<p>Spotify has no results for this time range yet.</p>:<ol className="spotify-top-list">{items.map((item,index)=>{
     const url=item.external_urls?.spotify,link=typeof url==='string'&&url.startsWith('https://open.spotify.com/')?url:null;
-    return <li key={item.id||index}><strong>{String(index+1).padStart(2,'0')}</strong><span>{link?<a href={link} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>:item.name}{item.artists&&<small>{item.artists.map(a=>a.name).join(', ')}</small>}</span></li>;
+    return <li key={item.id||index}><strong>{String(index+1).padStart(2,'0')}</strong><Cover item={item} size={48}/><span>{link?<a href={link} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>:item.name}{item.artists&&<small>{item.artists.map(a=>a.name).join(', ')}</small>}</span></li>;
   })}</ol>}</section>;
 }
 export function SpotifyRecap(){
@@ -49,7 +56,7 @@ function PublicSpotifyRecap(){
       onTouchStart={e=>start.current=e.touches[0]}
       onTouchEnd={e=>{if(!start.current)return;const end=e.changedTouches[0],dx=end.clientX-start.current.clientX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.current.clientY))move(dx<0?1:-1);start.current=null;}}>
       {slide===0?<><p className="story-label">{track?'● NOW PLAYING':now?'NOT PLAYING · TOP TRACK':'TOP TRACK'}</p>
-      {featured?<><h2>{featured.name}</h2><p>{featured.artists.map(a=>a.name).join(', ')}</p><a href={featured.external_urls.spotify} target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></>:<h2>No tracks yet</h2>}</>:
+      {featured?<><Cover item={featured} size={124}/><h2>{featured.name}</h2><p>{featured.artists.map(a=>a.name).join(', ')}</p><a href={featured.external_urls.spotify} target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></>:<h2>No tracks yet</h2>}</>:
       <SpotifyList title={slide===1?'Top 5 tracks':'Top 5 artists'} items={(slide===1?data?.tracks:data?.artists)||[]}/>}
     </div>
     <small>{slide===0&&track?'Playback checked '+new Date(now.checkedAt).toLocaleTimeString():(ranking?'Rankings refreshed ':'Saved rankings · ')+new Date(ranking?.checkedAt||showcase.generatedAt).toLocaleDateString('en-US')}</small>

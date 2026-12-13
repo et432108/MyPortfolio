@@ -42,7 +42,10 @@ function clean(item,type){
   if(!item?.name||!item.id||item.is_local||item.type!==type)return null;
   const url=item.external_urls?.spotify;
   if(url!=='https://open.spotify.com/'+type+'/'+item.id)return null;
-  return {id:item.id,name:item.name,external_urls:{spotify:url},...(type==='track'?{artists:item.artists.map(a=>({name:a.name}))}:{})};
+  const images=item.album?.images||[];
+  const cover=(images.find(i=>i.width===300)||images[0])?.url;
+  const artwork=type==='track'&&/^https:\/\/(?:i\.scdn\.co|image-cdn-[a-z]+\.spotifycdn\.com)\/image\/[a-f0-9]+$/.test(cover)?{cover}:{};
+  return {...artwork,id:item.id,name:item.name,external_urls:{spotify:url},...(type==='track'?{artists:item.artists.map(a=>({name:a.name}))}:{})};
 }
 async function load(key){
   if(key==='now'){

@@ -25,24 +25,28 @@ try{for(const viewport of [{width:1280,height:720},{width:390,height:844},{width
  assert.equal(await page.locator('.collection-command .fallback-letter').count(),0);
  if(viewport.width===1280){
   await page.getByRole('button',{name:'Contact',exact:true}).focus();await page.screenshot({path:`${out}/compare-original-selected.png`});
-  await page.getByRole('button',{name:'Soundtrack',exact:true}).focus();await page.screenshot({path:`${out}/compare-new-selected.png`});
+  await page.getByRole('button',{name:'My Music',exact:true}).focus();await page.screenshot({path:`${out}/compare-new-selected.png`});
  }
- for(const name of ['Profile','Projects','Experience','Skills','Résumé','Contact','Soundtrack','My Top 5']){
+ for(const name of ['Profile','Projects','Experience','Skills','Résumé','Contact','My Music','My Top 5']){
   await page.getByRole('button',{name,exact:true}).click();await page.getByRole('heading',{name,exact:true,level:1}).waitFor();
   assert.equal(await page.locator('.music-dock,iframe').count(),0,'No embedded music player should occupy the screen');
   if(name==='My Top 5'){
    assert.equal(await page.locator('.collection-card').count(),5);
-   await page.getByRole('button',{name:'Top 5 Gaming',exact:true}).click();assert.equal(await page.locator('.collection-card').count(),5);assert.equal(await page.locator('.collection-copy h2').first().textContent(),'League of Legends');
-   await page.getByRole('button',{name:'Top 5 Anime',exact:true}).click();assert.equal(await page.locator('.collection-copy h2').first().textContent(),"JoJo's Bizarre Adventure");
+   await page.getByRole('button',{name:'Gaming',exact:true}).click();assert.equal(await page.locator('.collection-card').count(),5);assert.equal(await page.locator('.collection-copy h2').first().textContent(),'League of Legends');
+   assert.deepEqual(await page.locator('.personal-picks dd').allTextContents(),['Viego and Sylas','Deadman Danny and Drifter','Melee','Arthur Morgan','Joker']);
+   await page.locator('.promotion img').evaluate(img=>{img.loading='eager';return img.decode()});
+   await page.screenshot({path:out+'/gaming-'+viewport.width+'.png'});
+   await page.getByRole('button',{name:'Anime',exact:true}).click();assert.equal(await page.locator('.collection-copy h2').first().textContent(),"JoJo's Bizarre Adventure");
+   assert.deepEqual(await page.locator('.personal-picks dd').allTextContents(),['Part 5 · Golden Wind','Johnny Joestar','Chimera Ant','Greed','Killer Bee','Levi']);
    await page.locator('.collection-art img').first().evaluate(img=>img.decode());
    await page.screenshot({path:`${out}/${name.replaceAll(' ','-')}-${viewport.width}.png`});
    assert.equal(await page.locator('.collection-actions button').count(),0);
   }
-  if(name==='Soundtrack'){
+  if(name==='My Music'){
    await page.getByRole('button',{name:'Tracks',exact:true}).click();
    assert.equal(await page.getByRole('button',{name:/download recap/i}).count(),0);
    for(const label of ['4 weeks','About 1 year','6 months']){await page.getByRole('button',{name:label,exact:true}).click();assert.equal(await page.locator('.spotify-top-list li').count(),5);}
-   await page.screenshot({path:`${out}/Soundtrack-${viewport.width}.png`});
+   await page.screenshot({path:`${out}/My Music-${viewport.width}.png`});
    assert.equal(await page.locator('#panel-content .eyebrow').first().textContent(),'All');
    assert.equal(await page.locator('a[href*="youtu"],.soundtrack-list,iframe').count(),0);
   }

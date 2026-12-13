@@ -165,3 +165,14 @@ Changed src/lib/youtube-catalog.js, src/components/Collections.jsx, src/collecti
 
 ## 2026-12-12 — Production release authorized
 Owner requested All in place of Phantom Frequencies, removal of all YouTube music and publication. Supersedes the five-track catalog and local-only hold. Removed YouTube player, catalog, manifest, related fixtures and tests, playlist navigation and card buttons. Updated App, Sections, Collections, styles, labels, checks and built assets. Kept the Spotify recap and tracker with saved rankings fallback. Build, lint, tracker and account fixture tests and all eight routes at desktop and two mobile sizes passed. Verify production after push.
+Published 7ffc617 on main. Verified https://www.ethanpacheco.dev/#soundtrack in Chromium. ALL displayed with zero YouTube links or players. Spotify medium_term returned available false, so saved rankings are shown.
+
+## 2026-12-12 — My Music and personal anime picks
+Local follow-up after 7ffc617. Renamed Soundtrack to My Music in sections and panel while preserving #soundtrack. Tightened Navigation word spacing, simplified My Top 5 in Collections.jsx and collections.css, moved series details into disclosures and added all six user-supplied picks in src/lib/collections.js. Updated scripts/test-collections.mjs and dist. Build, lint and all eight routes passed at 1280×720, 390×844 and 360×640. Reviewed desktop and phone screenshots. No deployment of this follow-up yet.
+
+## 2026-12-12 — Game picks and Spotify covers
+Added user-provided gaming preferences and original Grandmaster screenshot in dist/assets/collections/grandmaster.png, linked full size. Updated collections data, JSX, CSS, browser assertions, SpotifyRecap, spotify-showcase.json, api/spotify.js and built assets. Spotify oEmbed returned cover URLs for 15 saved tracks. Tracker uses album images when available. Verified all 15 covers, highlights and full 1239x698 screenshot in Chromium. Build, lint, tracker and three viewport tests passed. Port 4173 timed out so serve.mjs now accepts an optional port. Verified preview at http://127.0.0.1:4174/. Local only, no new release. Live Spotify account authorization still pending.
+2026-12-12 — Removed the Hunter × Hunter plot summary from collections.js and made descriptions optional in Collections.jsx. Retained Chimera Ant. Local preview only.
+2026-12-12 — Removed the selected JoJo synopsis in src/lib/collections.js. Kept Golden Wind and Johnny Joestar. Rebuilt local preview.
+2026-12-12 — Removed remaining summaries from all Top 5 anime and gaming cards in collections.js and Collections.jsx. Build and lint passed. Verified all ten cards retain personal picks without descriptions. Local only.
+2026-12-13 — Owner approved publishing My Music, Spotify covers, updated favorites, Grandmaster screenshot and removal of summaries. Build, lint, tracker tests and eight browser routes at three sizes passed.
